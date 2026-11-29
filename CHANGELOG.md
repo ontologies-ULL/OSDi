@@ -1,5 +1,33 @@
 # Changes in OSDi
 
+## OSDi 1.3.1
+
+OSDi 1.3.1 revises 1.3 without breaking changes: every model that was valid in OSDi 1.3 is still valid and means the same. It fixes some axioms and comments, and it separates clearly what the knowledge means from how a tool generates a model from it. The changes have been validated with JaDES (jades-hta: 378 tests, all passing), and a complete reasoner (HermiT) finds OSDi 1.3.1 and all the test and example ontologies consistent.
+
+### Corrections
+
+- `isSubProgressionOf` is now declared as the inverse of `hasSubProgression`, so a sub-progression can be declared from the parent or from the child.
+- `Disease` no longer has the restriction `hasRiskCharacterization only (Parameter or Pathway)`. It suggested a use that makes the ontology inconsistent, since the domain of `hasRiskCharacterization` (adverse events and clinical progression elements) is disjoint with `Disease`. The occurrence of a disease is described by its epidemiological parameters (`hasEpidemiologicalParameter`).
+- `hasOnsetAge` and `hasEndAge` state their meaning: ages of the individual (not times since the start of the model) that delimit the window in which a clinical progression element can appear and has effect. An element without risk appears at its onset age, and an onset age below the initial age of the population means that the element appeared before the model starts.
+- `affectsProgressionElement` is the only way to declare the members of a progression combination rule; using `hasProgressionElement` with a rule as subject is deprecated.
+
+### Knowledge, not models
+
+OSDi represents knowledge independently of the type of model. The comments now describe only what the knowledge means; how a decision tree or a simulation is generated from it (assumptions, approximations, limitations) is the responsibility of each tool, as the header of the ontology states. For JaDES, see its `docs/generadores`.
+
+- The classes of models (`DecisionTreeModel`, `DiscreteEventSimulationModel`, `MarkovModel`) express the type of model that the user requests; the same knowledge may be generated as different types of model.
+- Clarified meanings, previously written for a specific type of model:
+  - an acute manifestation with a risk and a frequency: the risk is the probability that the individual suffers it, and the frequency (episodes per year) applies to those who suffer it;
+  - the success of a strategy without its own risk happens when the health condition ends (its duration, modified by the effects);
+  - several effects on the same parameter are applied in a fixed order (replace, multiply, subtract), and at most one effect can replace a parameter;
+  - an increased mortality rate multiplies the mortality rate of the individual, before any life expectancy reduction; a hazard ratio on a time to event multiplies its hazard;
+  - the chain of strategies that follow an outcome may go back to a strategy already applied (e.g., a retreatment after a relapse);
+  - the time horizon of an experiment is measured since the start of the model, and an intervention is active during the whole time horizon.
+
+### Individuals and examples
+
+`individuals/PBD.ttl`, `individuals/T1DM.ttl` and the example `examples/evans1997-migraine` import OSDi 1.3.1; their content does not change.
+
 ## OSDi 1.3
 
 OSDi 1.3 makes the ontology able to describe the strategies, outcomes and side effects of the interventions of a health economic evaluation, and fixes the semantics of what an intervention targets. All the changes have been implemented and validated with decision trees in JaDES (jades-hta): 104 test models whose expected results were computed by hand, 34 malformed models that must be rejected for the right reason, and a first validation example of a published study, Evans et al. (1997), whose cost-effectiveness ratio JaDES reproduces (CAD 29 363 per QALY, against 29 366 in the article). A complete reasoner (HermiT) finds OSDi 1.3 and all the test and example ontologies consistent.
