@@ -1,5 +1,83 @@
 # Changes in OSDi
 
+## OSDi 1.4
+
+OSDi 1.4 describes how a disease progresses as transitions between the elements of its progression, with a meaning that does not depend on the type of model. It unifies the rules that combine progressions, strategies and guidelines. The changes have been implemented and validated with JaDES (jades-hta: 645 tests, all passing), which generates both decision trees and discrete event simulations from them. A complete reasoner (HermiT) finds OSDi 1.4 and all the test and example ontologies consistent.
+
+### Transitions: the canonical form of the progression
+
+A `Pathway` is a transition towards a clinical progression element, towards death (`DeathTransition`) or out of its origin (`ExitTransition`). It declares:
+
+- **its origin** (`hasOrigin`): the transition only applies while the individual is in the origin, and ends it (e.g., from liver fibrosis F2 to F3);
+- **its conditions** (`requires`, `requiresHistoryOf`, `requiresNoHistoryOf`, `requiresAbsenceOf`), which must all hold at the same time. `requires` means "present now", whatever the type of element; `requiresHistoryOf` means "had it at some moment";
+- **the event that triggers it**, if any (`isTriggeredBy`), with a probability per event (e.g., mastoiditis in each episode of otitis);
+- **the elements that end when it happens** (`endsClinicalProgression`), and **the pathways it overrides** (`overridesPathway`);
+- **its risk** (`hasTransitionRisk`), with relative modifiers (`hasRiskModifier`), or a time in its origin (`hasDuration`).
+
+The usual ways of writing a progression keep their meaning and are short forms of the canonical one:
+
+- **The risk parameter of an element.** It is a pathway without conditions that every other pathway of the element overrides: the parameter is the risk when none of the pathways applies.
+- **`supersedesClinicalProgression`.** It ends the superseded element and, if it goes in only one direction, prevents it from appearing again. A symmetric pair means "the last one replaces the previous one".
+- **An element without risk.** It appears once, as soon as its context holds (`Constant_Duration0`).
+- **`InstantDeathEffect`.** It is a death transition upon the onset of the element.
+
+Several pathways towards the same element are independent risks that compete. Transitions backwards and cycles are valid knowledge (e.g., heart failure classes that go up and down).
+
+### The time reference of a risk
+
+Each risk declares what it measures:
+
+- a probability over a period (`DI_Probability` with `hasReferencePeriod`, in years);
+- a probability over the lifetime within the context and the age window of the element (`DI_LifetimeProbability`, new);
+- a rate per year (`DI_Rate`, new);
+- a time to event;
+- a probability per triggering event.
+
+An incidence with a reference period is a cumulative incidence. A proportion used as a risk is a lifetime probability. A risk without a time reference is still valid, but its reference is not declared, and each tool states how it interprets it.
+
+### Death
+
+A `DeathTransition` (`hasDeathTransition`, from the disease) is a disease-specific mortality that competes with the background mortality of the population. Its origin and conditions are optional. `IncreasedMortalityRateEffect` and `LifeExpectancyReductionEffect` still modify the background mortality.
+
+### Combination rules
+
+`CombinationRule` (alternative, coexistent or sequential) combines items of the same kind, its members (`hasCombinedItem`): clinical progression elements, strategies or guidelines.
+
+- **Alternatives describe heterogeneity, not a transition.** Each individual gets one member when entering the context, and keeps it. A member takes its share by its proportion (`hasProportionWithinGroup`) or by its applicability conditions. The rule may have a null option (`hasNullOption`; `hasNullProgression` is its name in 1.3).
+- **In a sequence, each step's risk is that of moving from the previous step.** The duration of a step is the maximum time in it.
+- **A `StrategyCombinationRule` can be used wherever a strategy is expected:** `hasStrategy`, the next strategy of an outcome, and a replacement. Examples are two alternative treatments with their proportions, or biotin together with a follow-up.
+- **A `CompositeGuideline` is a combination rule of its sub-guidelines.** It is asserted as alternative, coexistent or sequential; e.g., hearing aids every 4 years up to 16 years of age and every 6 years thereafter.
+- **A `Group` only classifies items.** It has no behaviour.
+
+### Other additions
+
+- `DI_RiskDifference`: as the magnitude of an effect, it is subtracted from the affected probability.
+- The effect of an outcome on a one-time payoff of the episode that it resolves applies to that episode.
+
+### Deprecated
+
+- `hasSubGuidelineCombination` and `GuidelineCombinationMode` with its values: assert the composite guideline as a combination rule.
+- `GroupableModelItemWithProportion`: proportions belong to the members of alternative combination rules.
+- `hasNullProgression`: use `hasNullOption`.
+
+### Changes of meaning
+
+- **A group of strategies is no longer a strategy.** Use a `StrategyCombinationRule`, coexistent if its strategies apply together.
+- **The risk parameter of an element with pathways is the risk "otherwise".** It is not an additional risk that competes with the pathways.
+- **`requires` on an acute manifestation means "during its episode".** The pathway is evaluated in each episode.
+- **A symmetric pair of `supersedesClinicalProgression` does not block the reappearance** of either element.
+- **A risk without a time reference** is reported as such by the tools.
+
+### Individuals and examples
+
+- **`individuals/PBD.ttl` and `individuals/T1DM.ttl`** import OSDi 1.4.
+  - PBD detects with a coexistent rule of strategies instead of a group.
+  - T1DM uses the canonical vocabulary: risk modifiers for HbA1c, the transition from microalbuminuria to macroalbuminuria with an origin, the coronary events as alternatives under coronary heart disease, and reference periods of 1 year.
+- **`examples/evans1997-migraine`** imports OSDi 1.4 and represents the knowledge behind the tree of the article instead of its structure. The rescue of an attack without relief is a rule of alternatives with a null option, and the relief is an outcome that cancels the loss of the attack.
+- **New `examples/vallejotorres2015-biotinidase`**: Vallejo-Torres et al. (2015), newborn screening for biotinidase deficiency. Two models of the same knowledge:
+  - the decision tree of the article, which JaDES reproduces within 1 % in the costs per arm and 4.7 % in the ICER, for documented reasons;
+  - the knowledge without the assumption of the article.
+
 ## OSDi 1.3.1
 
 OSDi 1.3.1 revises 1.3 without breaking changes: every model that was valid in OSDi 1.3 is still valid and means the same. It fixes some axioms and comments, and it separates clearly what the knowledge means from how a tool generates a model from it. The changes have been validated with JaDES (jades-hta: 378 tests, all passing), and a complete reasoner (HermiT) finds OSDi 1.3.1 and all the test and example ontologies consistent.

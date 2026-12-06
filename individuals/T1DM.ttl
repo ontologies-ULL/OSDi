@@ -8,8 +8,8 @@
 @base <https://w3id.org/ontologies-ULL/OSDi#> .
 
 <https://w3id.org/ontologies-ULL/OSDi/individuals/T1DM> rdf:type owl:Ontology ;
-                                                     owl:imports <https://w3id.org/ontologies-ULL/OSDi/1.3.1> ;
-                                                     rdfs:comment "Individuals for OSDi ontology, version 1.3.1"@en ;
+                                                     owl:imports <https://w3id.org/ontologies-ULL/OSDi/1.4> ;
+                                                     rdfs:comment "Individuals for OSDi ontology, version 1.4"@en ;
                                                      rdfs:label "OSDi individuals for Type 1 Diabetes Mellitus"@en .
 
 #################################################################
@@ -192,8 +192,8 @@ osdi:T1DM_Intervention_DCCTIntensive_HbA1c_Effect_StochasticUncertainty rdf:type
 osdi:T1DM_Manif_ALB1 rdf:type owl:NamedIndividual ,
                               osdi:ChronicManifestation ;
                      osdi:hasCost osdi:T1DM_Manif_ALB1_AC ;
-                     osdi:hasRiskCharacterization osdi:T1DM_Manif_ALB1_Incidence ,
-                                                  osdi:T1DM_Manif_ALB1_RR ;
+                     osdi:hasRiskCharacterization osdi:T1DM_Manif_ALB1_Incidence ;
+                     osdi:hasRiskModifier osdi:T1DM_Manif_ALB1_RR ;
                      osdi:hasUtility osdi:T1DM_Manif_ALB1_U ;
                      osdi:includedByModel osdi:T1DM_StdModelDES ;
                      osdi:hasDescription "Microalbuminuria" .
@@ -257,7 +257,7 @@ osdi:T1DM_Manif_ALB1_RR rdf:type owl:NamedIndividual ,
                         osdi:dependsOn osdi:Attribute_HbA1c ,
                                        osdi:T1DM_BETA_Manif_ALB1 ;
                         osdi:hasDataItemType osdi:DI_RelativeRisk ;
-                        osdi:hasExpressionLanguage osdi:Exp_JEXL ;
+                        osdi:hasExpressionLanguage osdi:Exp_Javaluator ;
                         osdi:includedByModel osdi:T1DM_StdModelDES ;
                         osdi:hasDescription "Relative risk expression for Microalbuminuria" ;
                         osdi:hasExpressionValue "(Attribute_HbA1c / 10) ^T1DM_BETA_Manif_ALB1" ;
@@ -284,8 +284,8 @@ osdi:T1DM_Manif_ALB2 rdf:type owl:NamedIndividual ,
                      osdi:hasCost osdi:T1DM_Manif_ALB2_AC ;
                      osdi:hasEffect osdi:T1DM_Manif_ALB2_IMR ;
                      osdi:hasRiskCharacterization osdi:T1DM_Manif_ALB2_Incidence ,
-                                                  osdi:T1DM_Manif_ALB2_RR ,
                                                   osdi:T1DM_Manif_Pathway_ALB1_ALB2 ;
+                     osdi:hasRiskModifier osdi:T1DM_Manif_ALB2_RR ;
                      osdi:hasUtility osdi:T1DM_Manif_ALB2_U ;
                      osdi:includedByModel osdi:T1DM_StdModelDES ;
                      osdi:supersedesClinicalProgression osdi:T1DM_Manif_ALB1 ;
@@ -393,7 +393,7 @@ osdi:T1DM_Manif_ALB2_RR rdf:type owl:NamedIndividual ,
                         osdi:dependsOn osdi:Attribute_HbA1c ,
                                        osdi:T1DM_BETA_Manif_ALB2 ;
                         osdi:hasDataItemType osdi:DI_RelativeRisk ;
-                        osdi:hasExpressionLanguage osdi:Exp_JEXL ;
+                        osdi:hasExpressionLanguage osdi:Exp_Javaluator ;
                         osdi:includedByModel osdi:T1DM_StdModelDES ;
                         osdi:hasDescription "Relative risk expression for Macroalbuminuria" ;
                         osdi:hasExpressionValue "(Attribute_HbA1c / 10) ^T1DM_BETA_Manif_ALB2" ;
@@ -445,12 +445,9 @@ osdi:T1DM_Manif_ANGINA rdf:type owl:NamedIndividual ,
                        osdi:isGroupItemOf osdi:T1DM_Group_Manif_CHD ;
                        osdi:hasCost osdi:T1DM_Manif_ANGINA_AC ,
                                     osdi:T1DM_Manif_ANGINA_TC ;
-                       osdi:hasRiskCharacterization osdi:T1DM_Manif_Pathway_ANGINA ;
                        osdi:hasUtility osdi:T1DM_Manif_ANGINA_U ;
+                       osdi:hasProportionWithinGroup osdi:T1DM_Manif_ANGINA_Proportion ;
                        osdi:includedByModel osdi:T1DM_StdModelDES ;
-                       osdi:supersedesClinicalProgression osdi:T1DM_Manif_HF ,
-                                                          osdi:T1DM_Manif_MI ,
-                                                          osdi:T1DM_Manif_STROKE ;
                        osdi:hasDescription "Angina" .
 
 
@@ -470,7 +467,6 @@ osdi:T1DM_Manif_ANGINA_AC rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_ANGINA_Proportion
 osdi:T1DM_Manif_ANGINA_Proportion rdf:type owl:NamedIndividual ,
                                            osdi:SecondOrderUncertaintyParameter ;
-                                  osdi:isGroupItemOf osdi:T1DM_Group_Manif_CHD ;
                                   osdi:hasDataItemType osdi:DI_Proportion ;
                                   osdi:hasUncertaintyCharacterization osdi:T1DM_Manif_ANGINA_Proportion_ParamUncertainty ;
                                   osdi:includedByModel osdi:T1DM_StdModelDES ;
@@ -671,12 +667,9 @@ osdi:T1DM_Manif_HF rdf:type owl:NamedIndividual ,
                    osdi:isGroupItemOf osdi:T1DM_Group_Manif_CHD ;
                    osdi:hasCost osdi:T1DM_Manif_HF_AC ,
                                 osdi:T1DM_Manif_HF_TC ;
-                   osdi:hasRiskCharacterization osdi:T1DM_Manif_Pathway_HF ;
                    osdi:hasUtility osdi:T1DM_Manif_HF_U ;
+                   osdi:hasProportionWithinGroup osdi:T1DM_Manif_HF_Proportion ;
                    osdi:includedByModel osdi:T1DM_StdModelDES ;
-                   osdi:supersedesClinicalProgression osdi:T1DM_Manif_ANGINA ,
-                                                      osdi:T1DM_Manif_MI ,
-                                                      osdi:T1DM_Manif_STROKE ;
                    osdi:hasDescription "Heart Failure" .
 
 
@@ -696,7 +689,6 @@ osdi:T1DM_Manif_HF_AC rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_HF_Proportion
 osdi:T1DM_Manif_HF_Proportion rdf:type owl:NamedIndividual ,
                                        osdi:SecondOrderUncertaintyParameter ;
-                              osdi:isGroupItemOf osdi:T1DM_Group_Manif_CHD ;
                               osdi:hasDataItemType osdi:DI_Proportion ;
                               osdi:hasUncertaintyCharacterization osdi:T1DM_Manif_HF_Proportion_ParamUncertainty ;
                               osdi:includedByModel osdi:T1DM_StdModelDES ;
@@ -930,12 +922,9 @@ osdi:T1DM_Manif_MI rdf:type owl:NamedIndividual ,
                    osdi:hasCost osdi:T1DM_Manif_MI_AC ,
                                 osdi:T1DM_Manif_MI_TC ;
                    osdi:hasEffect osdi:T1DM_Manif_MI_ProbDeath ;
-                   osdi:hasRiskCharacterization osdi:T1DM_Manif_Pathway_MI ;
                    osdi:hasUtility osdi:T1DM_Manif_MI_U ;
+                   osdi:hasProportionWithinGroup osdi:T1DM_Manif_MI_Proportion ;
                    osdi:includedByModel osdi:T1DM_StdModelDES ;
-                   osdi:supersedesClinicalProgression osdi:T1DM_Manif_ANGINA ,
-                                                      osdi:T1DM_Manif_HF ,
-                                                      osdi:T1DM_Manif_STROKE ;
                    osdi:hasDescription "Myocardial Infarction" .
 
 
@@ -974,7 +963,6 @@ osdi:T1DM_Manif_MI_ProbDeath_Magnitude rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_MI_Proportion
 osdi:T1DM_Manif_MI_Proportion rdf:type owl:NamedIndividual ,
                                        osdi:SecondOrderUncertaintyParameter ;
-                              osdi:isGroupItemOf osdi:T1DM_Group_Manif_CHD ;
                               osdi:hasDataItemType osdi:DI_Proportion ;
                               osdi:hasUncertaintyCharacterization osdi:T1DM_Manif_MI_Proportion_ParamUncertainty ;
                               osdi:includedByModel osdi:T1DM_StdModelDES ;
@@ -1050,8 +1038,8 @@ osdi:T1DM_Manif_NEU rdf:type owl:NamedIndividual ,
                     osdi:isGroupItemOf osdi:T1DM_Group_Manif_NEU ;
                     osdi:hasCost osdi:T1DM_Manif_NEU_AC ;
                     osdi:hasEffect osdi:T1DM_Manif_NEU_IMR ;
-                    osdi:hasRiskCharacterization osdi:T1DM_Manif_NEU_Incidence ,
-                                                 osdi:T1DM_Manif_NEU_RR ;
+                    osdi:hasRiskCharacterization osdi:T1DM_Manif_NEU_Incidence ;
+                    osdi:hasRiskModifier osdi:T1DM_Manif_NEU_RR ;
                     osdi:hasUtility osdi:T1DM_Manif_NEU_U ;
                     osdi:includedByModel osdi:T1DM_StdModelDES ;
                     osdi:hasDescription "Neuropathy" .
@@ -1158,7 +1146,7 @@ osdi:T1DM_Manif_NEU_RR rdf:type owl:NamedIndividual ,
                        osdi:dependsOn osdi:Attribute_HbA1c ,
                                       osdi:T1DM_BETA_Manif_NEU ;
                        osdi:hasDataItemType osdi:DI_RelativeRisk ;
-                       osdi:hasExpressionLanguage osdi:Exp_JEXL ;
+                       osdi:hasExpressionLanguage osdi:Exp_Javaluator ;
                        osdi:includedByModel osdi:T1DM_StdModelDES ;
                        osdi:hasDescription "Relative risk expression for Neuropathy" ;
                        osdi:hasExpressionValue "(Attribute_HbA1c / 10) ^T1DM_BETA_Manif_NEU" ;
@@ -1208,10 +1196,9 @@ osdi:T1DM_Manif_NEU_U_U95CI rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_Pathway_ALB1_ALB2
 osdi:T1DM_Manif_Pathway_ALB1_ALB2 rdf:type owl:NamedIndividual ,
                                            osdi:Pathway ;
-                                  osdi:hasParameter osdi:T1DM_Manif_ALB2_RR ,
-                                                    osdi:T1DM_Manif_Pathway_ALB1_ALB2_Incidence ;
+                                  osdi:hasTransitionRisk osdi:T1DM_Manif_Pathway_ALB1_ALB2_Incidence ;
                                   osdi:includedByModel osdi:T1DM_StdModelDES ;
-                                  osdi:requires osdi:T1DM_Manif_ALB1 ;
+                                  osdi:hasOrigin osdi:T1DM_Manif_ALB1 ;
                                   osdi:hasDescription "Path from Microalbuminuria to Macroalbuminuria" .
 
 
@@ -1347,33 +1334,6 @@ osdi:T1DM_Manif_Pathway_ALB2_ESRD_Incidence_U95CI rdf:type owl:NamedIndividual ,
                                                   osdi:hasYear "1995"^^xsd:short .
 
 
-###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_Pathway_ANGINA
-osdi:T1DM_Manif_Pathway_ANGINA rdf:type owl:NamedIndividual ,
-                                        osdi:Pathway ;
-                               osdi:hasParameter osdi:T1DM_Manif_ANGINA_Proportion ;
-                               osdi:includedByModel osdi:T1DM_StdModelDES ;
-                               osdi:requires osdi:T1DM_Stage_CHD ;
-                               osdi:hasDescription "Path to Angina" .
-
-
-###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_Pathway_HF
-osdi:T1DM_Manif_Pathway_HF rdf:type owl:NamedIndividual ,
-                                    osdi:Pathway ;
-                           osdi:hasParameter osdi:T1DM_Manif_HF_Proportion ;
-                           osdi:includedByModel osdi:T1DM_StdModelDES ;
-                           osdi:requires osdi:T1DM_Stage_CHD ;
-                           osdi:hasDescription "Path to Heart Failure" .
-
-
-###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_Pathway_MI
-osdi:T1DM_Manif_Pathway_MI rdf:type owl:NamedIndividual ,
-                                    osdi:Pathway ;
-                           osdi:hasParameter osdi:T1DM_Manif_MI_Proportion ;
-                           osdi:includedByModel osdi:T1DM_StdModelDES ;
-                           osdi:requires osdi:T1DM_Stage_CHD ;
-                           osdi:hasDescription "Path to Myocardial Infarction" .
-
-
 ###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_Pathway_NEU_LEA
 osdi:T1DM_Manif_Pathway_NEU_LEA rdf:type owl:NamedIndividual ,
                                          osdi:Pathway ;
@@ -1421,15 +1381,6 @@ osdi:T1DM_Manif_Pathway_NEU_LEA_Incidence_U95CI rdf:type owl:NamedIndividual ,
                                                 osdi:hasYear "1995"^^xsd:short .
 
 
-###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_Pathway_STROKE
-osdi:T1DM_Manif_Pathway_STROKE rdf:type owl:NamedIndividual ,
-                                        osdi:Pathway ;
-                               osdi:hasParameter osdi:T1DM_Manif_STROKE_Proportion ;
-                               osdi:includedByModel osdi:T1DM_StdModelDES ;
-                               osdi:requires osdi:T1DM_Stage_CHD ;
-                               osdi:hasDescription "Path to Stroke" .
-
-
 ###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_STROKE
 osdi:T1DM_Manif_STROKE rdf:type owl:NamedIndividual ,
                                 osdi:ChronicManifestation ;
@@ -1437,12 +1388,9 @@ osdi:T1DM_Manif_STROKE rdf:type owl:NamedIndividual ,
                        osdi:hasCost osdi:T1DM_Manif_STROKE_AC ,
                                     osdi:T1DM_Manif_STROKE_TC ;
                        osdi:hasEffect osdi:T1DM_Manif_STROKE_ProbDeath ;
-                       osdi:hasRiskCharacterization osdi:T1DM_Manif_Pathway_STROKE ;
                        osdi:hasUtility osdi:T1DM_Manif_STROKE_U ;
+                       osdi:hasProportionWithinGroup osdi:T1DM_Manif_STROKE_Proportion ;
                        osdi:includedByModel osdi:T1DM_StdModelDES ;
-                       osdi:supersedesClinicalProgression osdi:T1DM_Manif_ANGINA ,
-                                                          osdi:T1DM_Manif_HF ,
-                                                          osdi:T1DM_Manif_MI ;
                        osdi:hasDescription "Stroke" .
 
 
@@ -1481,7 +1429,6 @@ osdi:T1DM_Manif_STROKE_ProbDeath_Magnitude rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Manif_STROKE_Proportion
 osdi:T1DM_Manif_STROKE_Proportion rdf:type owl:NamedIndividual ,
                                            osdi:SecondOrderUncertaintyParameter ;
-                                  osdi:isGroupItemOf osdi:T1DM_Group_Manif_CHD ;
                                   osdi:hasDataItemType osdi:DI_Proportion ;
                                   osdi:hasUncertaintyCharacterization osdi:T1DM_Manif_STROKE_Proportion_ParamUncertainty ;
                                   osdi:includedByModel osdi:T1DM_StdModelDES ;
@@ -1639,8 +1586,8 @@ osdi:T1DM_Population_DCCT1_Sex_StochasticUncertainty rdf:type owl:NamedIndividua
 osdi:T1DM_Stage_CHD rdf:type owl:NamedIndividual ,
                              osdi:Stage ;
                     osdi:hasEffect osdi:T1DM_Stage_CHD_IMR ;
-                    osdi:hasRiskCharacterization osdi:T1DM_Stage_CHD_Incidence ,
-                                                 osdi:T1DM_Stage_CHD_Incidence_RR ;
+                    osdi:hasRiskCharacterization osdi:T1DM_Stage_CHD_Incidence ;
+                    osdi:hasRiskModifier osdi:T1DM_Stage_CHD_Incidence_RR ;
                     osdi:includedByModel osdi:T1DM_StdModelDES ;
                     osdi:hasDescription "Coronary Heart Disease" .
 
@@ -1754,7 +1701,7 @@ osdi:T1DM_Stage_CHD_Incidence_RR rdf:type owl:NamedIndividual ,
                                  osdi:dependsOn osdi:Attribute_HbA1c ,
                                                 osdi:T1DM_Stage_CHD_IncidenceBase_RR ;
                                  osdi:hasDataItemType osdi:DI_RelativeRisk ;
-                                 osdi:hasExpressionLanguage osdi:Exp_JEXL ;
+                                 osdi:hasExpressionLanguage osdi:Exp_Javaluator ;
                                  osdi:includedByModel osdi:T1DM_StdModelDES ;
                                  osdi:hasDescription "RR for CHD-related complication, associated to a 1 PP increment of HbA1c with respect to 9.1" ;
                                  osdi:hasExpressionValue "T1DM_Stage_CHD_IncidenceBase_RR^(Attribute_HbA1c - 9.1)" ;
@@ -1915,14 +1862,10 @@ osdi:T1DM_StdModelDES rdf:type owl:NamedIndividual ,
                                              osdi:T1DM_Manif_Pathway_ALB2_ESRD_Incidence ,
                                              osdi:T1DM_Manif_Pathway_ALB2_ESRD_Incidence_L95CI ,
                                              osdi:T1DM_Manif_Pathway_ALB2_ESRD_Incidence_U95CI ,
-                                             osdi:T1DM_Manif_Pathway_ANGINA ,
-                                             osdi:T1DM_Manif_Pathway_HF ,
-                                             osdi:T1DM_Manif_Pathway_MI ,
                                              osdi:T1DM_Manif_Pathway_NEU_LEA ,
                                              osdi:T1DM_Manif_Pathway_NEU_LEA_Incidence ,
                                              osdi:T1DM_Manif_Pathway_NEU_LEA_Incidence_L95CI ,
                                              osdi:T1DM_Manif_Pathway_NEU_LEA_Incidence_U95CI ,
-                                             osdi:T1DM_Manif_Pathway_STROKE ,
                                              osdi:T1DM_Manif_STROKE ,
                                              osdi:T1DM_Manif_STROKE_AC ,
                                              osdi:T1DM_Manif_STROKE_ProbDeath ,
@@ -1964,3 +1907,49 @@ osdi:T1DM_StdModelDES rdf:type owl:NamedIndividual ,
 ] .
 
 ###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
+
+
+#################################################################
+#    Canonical form (phase 8.6 of docs/plan_OSDi_1.4_transiciones.md)
+#################################################################
+
+###  https://w3id.org/ontologies-ULL/OSDi#T1DM_Stage_CHD_Alternatives
+osdi:T1DM_Stage_CHD_Alternatives rdf:type owl:NamedIndividual ,
+                                          osdi:AlternativeCombinationRule ;
+                                 osdi:affectsProgressionElement osdi:T1DM_Manif_ANGINA ,
+                                                                osdi:T1DM_Manif_HF ,
+                                                                osdi:T1DM_Manif_MI ,
+                                                                osdi:T1DM_Manif_STROKE ;
+                                 osdi:includedByModel osdi:T1DM_StdModelDES ;
+                                 osdi:hasDescription "When the coronary heart disease appears, the patient has exactly one coronary event, chosen with the proportions of the events" .
+
+
+###  https://w3id.org/ontologies-ULL/OSDi#T1DM_OneYear
+osdi:T1DM_OneYear rdf:type owl:NamedIndividual ,
+                           osdi:DeterministicParameter ;
+                  osdi:hasDataItemType osdi:DI_Other ;
+                  osdi:includedByModel osdi:T1DM_StdModelDES ;
+                  osdi:hasDescription "Reference period of the annual probabilities (in years)" ;
+                  osdi:hasExpectedValue "1.0"^^xsd:double .
+
+
+osdi:T1DM_Stage_CHD osdi:hasSubProgression osdi:T1DM_Manif_ANGINA ,
+                                           osdi:T1DM_Manif_HF ,
+                                           osdi:T1DM_Manif_MI ,
+                                           osdi:T1DM_Manif_STROKE .
+
+osdi:T1DM_Disease osdi:hasProgressionElement osdi:T1DM_Stage_CHD_Alternatives .
+
+osdi:T1DM_StdModelDES osdi:includesModelItem osdi:T1DM_Stage_CHD_Alternatives ,
+                                             osdi:T1DM_OneYear .
+
+osdi:T1DM_Manif_ALB1_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Manif_ALB2_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Manif_LEA_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Manif_NEU_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Manif_Pathway_ALB1_ALB2_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Manif_Pathway_ALB1_ESRD_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Manif_Pathway_ALB2_ESRD_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Manif_Pathway_NEU_LEA_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Stage_CHD_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
+osdi:T1DM_Stage_ESRD_Incidence osdi:hasReferencePeriod osdi:T1DM_OneYear .
