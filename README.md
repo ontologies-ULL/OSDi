@@ -47,5 +47,6 @@ For commercial use, please contact the authors.
 | `1.2` | [https://w3id.org/ontologies-ULL/OSDi/1.2](https://w3id.org/ontologies-ULL/OSDi/1.2) |
 | `1.3.1` | [https://w3id.org/ontologies-ULL/OSDi/1.3.1](https://w3id.org/ontologies-ULL/OSDi/1.3.1) |
 | `1.3` | [https://w3id.org/ontologies-ULL/OSDi/1.3](https://w3id.org/ontologies-ULL/OSDi/1.3) |
+| `1.4` | [https://w3id.org/ontologies-ULL/OSDi/1.4](https://w3id.org/ontologies-ULL/OSDi/1.4) |
 
 <!-- END_OSDI_VERSIONS -->
