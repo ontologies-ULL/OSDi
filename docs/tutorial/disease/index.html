@@ -575,7 +575,7 @@
   <span class="md-ellipsis">
     
   
-    9. Modeling costs in detail
+    9. Strategies and resource usage
   
 
     
@@ -675,8 +675,8 @@
 <p>We will start by describing how to represent a disease and its progression using <strong>OSDi</strong>. We will just define the elements but not the parameters that characterize the progression and risks.</p>
 <h3 id="31-defining-the-disease">3.1. Defining the Disease</h3>
 <p><img alt="Disease classes" src="../img/osdi_disease.png" /></p>
-<p>The <strong>Disease</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Disease"><code>osdi:Disease</code></a>) class is specialized using subtypes like (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#InheritedDisease"><code>osdi:InheritedDisease</code></a>) or (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#RareDisease"><code>osdi:RareDisease</code></a>). The automated generation of models is expected to use this information in the future to infer the best model paradigm and structure based on this and other characteristics. </p>
-<p>BD is modeled as an inherited and rare disease using (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#InheritedDisease"><code>osdi:InheritedDisease</code></a>) and (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#RareDisease"><code>osdi:RareDisease</code></a>). </p>
+<p>The <strong>Disease</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Disease"><code>osdi:Disease</code></a>) class is specialized using subtypes like (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#InheritedDisease"><code>osdi:InheritedDisease</code></a>) or (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#RareDisease"><code>osdi:RareDisease</code></a>). The automated generation of models is expected to use this information in the future to infer the best model paradigm and structure based on this and other characteristics. </p>
+<p>BD is modeled as an inherited and rare disease using (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#InheritedDisease"><code>osdi:InheritedDisease</code></a>) and (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#RareDisease"><code>osdi:RareDisease</code></a>). </p>
 <p><strong>TTL Example:</strong></p>
 <pre><code class="language-turtle">osdi:BD_Disease
     a osdi:InheritedDisease ,
@@ -685,6 +685,7 @@
                &quot;Deficiencia de biotinidasa&quot;@es ;
     osdi:hasDescription &quot;Inherited metabolic disorder caused by deficiency of the biotinidase enzyme. The decision model distinguishes profound and partial biotinidase deficiency, each with its own untreated reference development.&quot;@en .
 </code></pre>
+<p>A disease may also declare its own transitions to death (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasDeathTransition"><code>osdi:hasDeathTransition</code></a>), i.e., a disease-specific mortality that competes with the background mortality of the population (see the <a href="../pathway/#transitions-to-death-and-exit-transitions">pathways section</a>).</p>
 
 
 
@@ -734,7 +735,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.3"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.4"}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

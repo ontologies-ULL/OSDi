@@ -522,7 +522,7 @@
   <span class="md-ellipsis">
     
   
-    9. Modeling costs in detail
+    9. Strategies and resource usage
   
 
     
@@ -600,10 +600,10 @@
 
   <h1>8. Decision model</h1>
 
-<p>The <strong>Model</strong> class (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Model"><code>osdi:Model</code></a>) is the central container for the entire HTA simulation. A user may create different models using the same individuals from the ontology. Individuals are then linked to the model by using the property <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#includesModelItem"><code>osdi:includesModelItem</code></a>.</p>
+<p>The <strong>Model</strong> class (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Model"><code>osdi:Model</code></a>) is the central container for the entire HTA simulation. A user may create different models using the same individuals from the ontology. Individuals are then linked to the model by using the property <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#includesModelItem"><code>osdi:includesModelItem</code></a> (or its inverse, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#includedByModel"><code>osdi:includedByModel</code></a>). For example, the <a href="https://github.com/ontologies-ULL/OSDi/tree/main/examples/vallejotorres2015-biotinidase">validation example of BD</a> defines two models on the same knowledge: one that reproduces the assumptions of the article, and another one without the assumption that only the cases detected by screening remain asymptomatic. Each item is included only by the models that use it.</p>
 <p><img alt="Models" src="../img/osdi_model.png" /></p>
-<p>Currently, <strong>OSDi</strong> includes four modeling paradigms: decision trees (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#DecisionTreeModel"><code>osdi:DecisionTreeModel</code></a>), Markov (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#MarkovModel"><code>osdi:MarkovModel</code></a>), discrete event simulation (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#DiscreteEventSimulationModel"><code>osdi:DiscreteEventSimulationModel</code></a>) and agent-based (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#AgentBasedModel"><code>osdi:AgentBasedModel</code></a>).</p>
-<p>Each model identifies the intervention whose value is assessed (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasAssessedIntervention"><code>osdi:hasAssessedIntervention</code></a>) and the interventions it is compared with (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasComparatorIntervention"><code>osdi:hasComparatorIntervention</code></a>). The role depends on the model: the same intervention may be a comparator in another model. All of them must have the same target (see the <a href="../intervention/">interventions section</a>).</p>
+<p>Currently, <strong>OSDi</strong> includes four modeling paradigms: decision trees (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DecisionTreeModel"><code>osdi:DecisionTreeModel</code></a>), Markov (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#MarkovModel"><code>osdi:MarkovModel</code></a>), discrete event simulation (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DiscreteEventSimulationModel"><code>osdi:DiscreteEventSimulationModel</code></a>) and agent-based (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#AgentBasedModel"><code>osdi:AgentBasedModel</code></a>). The class of the model states the type of model that is requested: the knowledge (disease, progression, interventions...) is independent of the paradigm, so the same items may be used by models of different types.</p>
+<p>Each model identifies the intervention whose value is assessed (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasAssessedIntervention"><code>osdi:hasAssessedIntervention</code></a>) and the interventions it is compared with (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasComparatorIntervention"><code>osdi:hasComparatorIntervention</code></a>). The role depends on the model: the same intervention may be a comparator in another model. All of them must have the same target (see the <a href="../intervention/">interventions section</a>).</p>
 <p>The BD analysis is structured as a decision tree model.</p>
 <p><strong>TTL Example (A decision tree model for the screening of BD):</strong></p>
 <pre><code class="language-turtle">osdi:BD_DecisionTreeModel
@@ -613,6 +613,17 @@
     osdi:hasAssessedIntervention osdi:BD_InterventionScreening ;
     osdi:hasComparatorIntervention osdi:BD_InterventionNoScreening ;
     osdi:includesModelItem osdi:BD_Disease , osdi:BD_Seizures , ... , osdi:BD_ManifestationRule , osdi:BD_ClinicalDiagnosis , ... .
+</code></pre>
+<p>Finally, an <strong>Experiment</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Experiment"><code>osdi:Experiment</code></a>) uses a model (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#usesModel"><code>osdi:usesModel</code></a>) and declares the settings of the analysis: the discount rates for costs and effects (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasDiscountForCosts"><code>osdi:hasDiscountForCosts</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasDiscountForEffects"><code>osdi:hasDiscountForEffects</code></a>), the year of the costs (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasYear"><code>osdi:hasYear</code></a>) and how the disutilities of several simultaneous problems are combined (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasDisutilityCombinationMethod"><code>osdi:hasDisutilityCombinationMethod</code></a>: ADD by default, or MAX to apply only the largest one).</p>
+<p><strong>TTL Example (An experiment with the decision tree model):</strong></p>
+<pre><code class="language-turtle">osdi:BD_Experiment
+    a owl:NamedIndividual , osdi:Experiment ;
+    osdi:hasDescription &quot;Lifetime costs (EUR of 2013) and QALYs of a Spanish birth cohort with and without newborn screening for BD, with a discount of 3 %&quot; ;
+    osdi:usesModel osdi:BD_DecisionTreeModel ;
+    osdi:hasDiscountForCosts &quot;0.03&quot;^^xsd:double ;
+    osdi:hasDiscountForEffects &quot;0.03&quot;^^xsd:double ;
+    osdi:hasDisutilityCombinationMethod &quot;MAX&quot; ;
+    osdi:hasYear &quot;2013&quot;^^xsd:short .
 </code></pre>
 
 
@@ -663,7 +674,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.3"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.4"}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

@@ -23,7 +23,7 @@
     
     
       
-        <title>9. Modeling costs in detail - OSDi Tutorial</title>
+        <title>9. Strategies and resource usage - OSDi Tutorial</title>
       
     
     
@@ -63,6 +63,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#91-rules-of-strategies" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -99,7 +104,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              9. Modeling costs in detail
+              9. Strategies and resource usage
             
           </span>
         </div>
@@ -512,6 +517,24 @@
       
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Strategies and resource usage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -519,7 +542,7 @@
   <span class="md-ellipsis">
     
   
-    9. Modeling costs in detail
+    9. Strategies and resource usage
   
 
     
@@ -528,6 +551,56 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-rules-of-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Rules of strategies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-health-technologies-and-guidelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Health technologies and guidelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-outcomes-and-adverse-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Outcomes and adverse events
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -578,6 +651,47 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-rules-of-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Rules of strategies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-health-technologies-and-guidelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Health technologies and guidelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-outcomes-and-adverse-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Outcomes and adverse events
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -596,9 +710,85 @@
   
 
 
-  <h1>9. Modeling costs in detail</h1>
+  <h1>9. Strategies and resource usage</h1>
 
-<p><strong>(Work In Progress)</strong></p>
+<p>Strategies describe what is done to a health condition, and what it costs. In the <a href="../intervention/">interventions section</a> we presented the detection strategies of BD and how an intervention replaces them. This section explains how to combine several strategies, how they use resources and how to describe their results.</p>
+<p><img alt="Strategies" src="../img/osdi_strategy.png" /></p>
+<h3 id="91-rules-of-strategies">9.1. Rules of strategies</h3>
+<p>Several strategies can be combined with a <strong>combination rule</strong> (see the <a href="../progression/">disease progression section</a>), which is then inferred to be a <strong>StrategyCombinationRule</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#StrategyCombinationRule"><code>osdi:StrategyCombinationRule</code></a>) and can be used wherever a strategy is expected (as the strategy of a health condition, as the next strategy or as a replacement strategy):</p>
+<ul>
+<li>A <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#CoexistentCombinationRule"><code>osdi:CoexistentCombinationRule</code></a> applies all its strategies, which may be of different types (e.g., a treatment and a follow-up).</li>
+<li>A <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#AlternativeCombinationRule"><code>osdi:AlternativeCombinationRule</code></a> applies one of its strategies, according to their proportions (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasProportionWithinGroup"><code>osdi:hasProportionWithinGroup</code></a>) or conditions; it may include a null option (no strategy).</li>
+<li>A <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#SequentialCombinationRule"><code>osdi:SequentialCombinationRule</code></a> applies its strategies one after another.</li>
+</ul>
+<p>A <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Group"><code>osdi:Group</code></a> only classifies items: since OSDi 1.4, a group of strategies is no longer a strategy.</p>
+<p>For example, once diagnosed, a profound case is treated with biotin and followed up for life. A hearing loss is treated either with a cochlear implant (severe cases) or with hearing aids (the rest).</p>
+<p><strong>TTL Example (Rules of strategies):</strong></p>
+<pre><code class="language-turtle">osdi:BD_ProfoundBD_Development
+    osdi:hasStrategy osdi:BD_ProfoundManagement .
+
+osdi:BD_ProfoundManagement
+    a owl:NamedIndividual , osdi:CoexistentCombinationRule ;
+    osdi:hasDescription &quot;Treatment and follow-up of a diagnosed profound case&quot; ;
+    osdi:hasCombinedItem osdi:BD_ProfoundBiotin , osdi:BD_ProfoundFollowUp .
+
+osdi:BD_HearingLoss
+    osdi:hasStrategy osdi:BD_ClinicalDiagnosis , osdi:BD_HearingLossTreatment .
+
+osdi:BD_HearingLossTreatment
+    a owl:NamedIndividual , osdi:AlternativeCombinationRule ;
+    osdi:hasDescription &quot;A cochlear implant for the severe cases, or hearing aids for the rest&quot; ;
+    osdi:hasCombinedItem osdi:BD_CochlearImplant , osdi:BD_HearingAids .
+
+osdi:BD_CochlearImplant
+    a owl:NamedIndividual , osdi:LineOfTherapy ;
+    osdi:hasCost osdi:BD_CochlearImplantCost ;
+    osdi:hasProportionWithinGroup osdi:BD_SevereHearingLossProportion .   # the hearing aids take the rest
+</code></pre>
+<h3 id="92-health-technologies-and-guidelines">9.2. Health technologies and guidelines</h3>
+<p><strong>Health technologies</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#HealthTechnology"><code>osdi:HealthTechnology</code></a>) are the drugs, tests, devices or visits used by a strategy (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#usesHealthTechnology"><code>osdi:usesHealthTechnology</code></a>). They define the use of resources: each health technology has its unit cost, and the guideline states how many units are used. <strong>Guidelines</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Guideline"><code>osdi:Guideline</code></a>) describe how a strategy or a health technology is applied (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasGuideline"><code>osdi:hasGuideline</code></a>): the dose, how often (applications per period, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasFrequency"><code>osdi:hasFrequency</code></a> and <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasPeriod"><code>osdi:hasPeriod</code></a>), for how long, when it starts and to whom (e.g., age limits). A <strong>CompositeGuideline</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#CompositeGuideline"><code>osdi:CompositeGuideline</code></a>) is made up of sub-guidelines (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasSubGuideline"><code>osdi:hasSubGuideline</code></a>), and it is also a combination rule of its sub-guidelines, which states how they combine. For example, oral biotin is taken twice a day, and hearing aids are changed every 4 years up to 16 years of age and every 6 years thereafter.</p>
+<p><strong>TTL Example (Guidelines):</strong></p>
+<pre><code class="language-turtle">osdi:BD_ProfoundBiotin
+    a owl:NamedIndividual , osdi:LineOfTherapy ;
+    osdi:usesHealthTechnology osdi:BD_Biotin ;
+    osdi:hasGuideline osdi:BD_BiotinProfoundGuideline .
+
+osdi:BD_BiotinProfoundGuideline
+    a owl:NamedIndividual , osdi:Guideline ;
+    osdi:hasDescription &quot;10 mg of oral biotin per day (two 5-mg tablets), for life&quot; ;
+    osdi:hasFrequency osdi:BD_TwoApplications ;
+    osdi:hasPeriod osdi:BD_OneDayPeriod .
+
+osdi:BD_Biotin
+    a owl:NamedIndividual , osdi:HealthTechnology ;
+    osdi:hasDescription &quot;A 5-mg tablet of oral biotin&quot; ;
+    osdi:hasCost osdi:BD_BiotinTabletCost .   # 0.09075 EUR of 2013 (3.63 per box of 40)
+
+osdi:BD_HearingAids
+    a owl:NamedIndividual , osdi:LineOfTherapy ;
+    osdi:usesHealthTechnology osdi:BD_HearingAid ;
+    osdi:hasGuideline osdi:BD_HearingAidsSchedule .
+
+osdi:BD_HearingAidsSchedule
+    a owl:NamedIndividual , osdi:CompositeGuideline , osdi:SequentialCombinationRule ;
+    osdi:hasSubGuideline osdi:BD_HearingAidsUntil16 , osdi:BD_HearingAidsAfter16 ;
+    osdi:hasFirst osdi:BD_HearingAidsUntil16 .
+
+osdi:BD_HearingAidsUntil16
+    a owl:NamedIndividual , osdi:Guideline ;
+    osdi:hasFrequency osdi:BD_OneApplication ;
+    osdi:hasPeriod osdi:BD_FourYearPeriod ;
+    osdi:hasMaxApplicationAge osdi:BD_Age16 ;
+    osdi:hasNext osdi:BD_HearingAidsAfter16 .
+
+osdi:BD_HearingAidsAfter16
+    a owl:NamedIndividual , osdi:Guideline ;
+    osdi:hasFrequency osdi:BD_OneApplication ;
+    osdi:hasPeriod osdi:BD_SixYearPeriod .
+</code></pre>
+<p>With this information, the annual cost of the biotin (730 tablets per year) is derived from the unit cost of the tablet and the guideline, instead of being calculated beforehand, as in the calculated parameter of the <a href="../parameter/#44-calculated-parameters">parameters section</a>. Both options are valid, but describing the use of resources allows for updating the unit costs, or changing the guideline, without changing any formula.</p>
+<h3 id="93-outcomes-and-adverse-events">9.3. Outcomes and adverse events</h3>
+<p>Strategies may also describe their <strong>outcomes</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasStrategyOutcome"><code>osdi:hasStrategyOutcome</code></a>): mutually exclusive results, each one with its risk, the strategy that follows it, its payoffs and effects, and whether it resolves the health condition. Treatment outcomes (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#TreatmentOutcome"><code>osdi:TreatmentOutcome</code></a>) include the success and the failure of a strategy (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#SuccessOutcome"><code>osdi:SuccessOutcome</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#FailureOutcome"><code>osdi:FailureOutcome</code></a>); detection outcomes (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DetectionOutcome"><code>osdi:DetectionOutcome</code></a>) are positive, negative or inconclusive. There are short forms for the most common cases: <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#failsIf"><code>osdi:failsIf</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#followedOnSuccessBy"><code>osdi:followedOnSuccessBy</code></a> and <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#followedOnFailureBy"><code>osdi:followedOnFailureBy</code></a> for treatments, and the sensitivity and specificity for detection strategies. Finally, a strategy may cause <strong>adverse events</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasAdverseEvent"><code>osdi:hasAdverseEvent</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#AdverseEvent"><code>osdi:AdverseEvent</code></a>), with a risk per application of the strategy. The <a href="https://github.com/ontologies-ULL/OSDi/tree/main/examples/evans1997-migraine">validation example of Evans et al. (1997)</a> uses outcomes, rules of alternative strategies with a null option and relapses after the response.</p>
 
 
 
@@ -648,7 +838,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.3"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.4"}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

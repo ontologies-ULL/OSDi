@@ -65,6 +65,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#the-risk-of-a-pathway" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -406,6 +411,24 @@
       
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Characterizing the risk using pathways
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -422,6 +445,78 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-risk-of-a-pathway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The risk of a pathway
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#origin-and-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Origin and conditions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triggering-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triggering events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ending-elements-and-precedence-between-pathways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ending elements and precedence between pathways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transitions-to-death-and-exit-transitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transitions to death and exit transitions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -522,7 +617,7 @@
   <span class="md-ellipsis">
     
   
-    9. Modeling costs in detail
+    9. Strategies and resource usage
   
 
     
@@ -580,6 +675,69 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-risk-of-a-pathway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The risk of a pathway
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#origin-and-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Origin and conditions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triggering-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triggering events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ending-elements-and-precedence-between-pathways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ending elements and precedence between pathways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transitions-to-death-and-exit-transitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transitions to death and exit transitions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -600,29 +758,66 @@
 
   <h1>5. Characterizing the risk using pathways</h1>
 
-<p>When the risk of a disease progression (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasRiskCharacterization"><code>osdi:hasRiskCharacterization</code></a>) can be characterized as a deterministic or probabilistic value (a probability, proportion, rate...) it is straightforward to use a <strong>Parameter</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Parameter"><code>osdi:Parameter</code></a>). A simple example on how to do so was depicted in the <a href="../parameter/#42-adding-uncertainty-to-parameters">parameters section</a>.</p>
-<p>However, some times, the risk is not only a number. There can be other restrictions that prevent the appearance of a disease progression. For example, most clinical manifestations of BD only appear in patients with the profound development. Not only this, there may be competitive risks that lead to the emergence of a health problem. <strong>Pathways</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Pathway"><code>osdi:Pathway</code></a>) allows for the modeling of such more complex "triggers" for a progression.</p>
+<p>When the risk of a disease progression (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasRiskCharacterization"><code>osdi:hasRiskCharacterization</code></a>) can be characterized as a deterministic or probabilistic value (a probability, a rate, a time to event...) it is straightforward to use a <strong>Parameter</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Parameter"><code>osdi:Parameter</code></a>). A simple example on how to do so was depicted in the <a href="../parameter/#42-adding-uncertainty-to-parameters">parameters section</a>.</p>
+<p>However, sometimes, the risk is not only a number. The risk may apply only at certain ages, only to individuals who present (or have had) other problems, or only upon an event; an element may lead to another one, ending it; and several competing risks may lead to the same health problem. <strong>Pathways</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Pathway"><code>osdi:Pathway</code></a>) allow for the modeling of such more complex "triggers" for a progression. A clinical progression element may have one or more pathways as its risk characterization: each pathway is a different way of reaching the element, and they compete with each other.</p>
 <p><img alt="Pathways" src="../img/osdi_pathway.png" /></p>
-<p><strong>Pathways</strong> can define the risk itself (by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasParameter"><code>osdi:hasParameter</code></a> property), but also extra <em>requirements</em> by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#requires"><code>osdi:requires</code></a> property.</p>
-<p>For example, if you consider the <code>BD_Proportion_Seizures_PBD</code> defined in the <a href="../parameter/#42-adding-uncertainty-to-parameters">parameters section</a>, you may add an extra restriction</p>
-<p><strong>TTL Example (Pathway to seizures):</strong></p>
-<pre><code class="language-turtle">osdi:BD_Pathway_Seizures_PBD
+<h3 id="the-risk-of-a-pathway">The risk of a pathway</h3>
+<p>A pathway declares its risk with <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasTransitionRisk"><code>osdi:hasTransitionRisk</code></a> (at most one). For compatibility with previous versions, a pathway without <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasTransitionRisk"><code>osdi:hasTransitionRisk</code></a> and with a single parameter (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasParameter"><code>osdi:hasParameter</code></a>) uses that parameter as its risk. As for any risk, the data item type of the parameter declares what it measures (a probability over a period, a lifetime probability, a rate, a time to event...; see the <a href="../parameter/#45-time-reference-of-risks">parameters section</a>). Relative parameters that modify the base risk, usually depending on attributes of the individual (e.g., a relative risk that depends on the HbA1c level), are declared with <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasRiskModifier"><code>osdi:hasRiskModifier</code></a>.</p>
+<p>A pathway may also restrict the ages in which it applies, by means of <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasOnsetAge"><code>osdi:hasOnsetAge</code></a> and <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasEndAge"><code>osdi:hasEndAge</code></a>. For example, in the BD model the cognitive deficit of an untreated profound case appears in the second year of life, when it becomes apparent. Since the cognitive deficit is already a sub-progression of the profound development (see the <a href="../progression/">disease progression section</a>), the pathway does not need to require it.</p>
+<p><strong>TTL Example (Pathway to cognitive deficit):</strong></p>
+<pre><code class="language-turtle">osdi:BD_CognitiveDeficit_Pathway
     a owl:NamedIndividual , osdi:Pathway ;
-    rdfs:label &quot;Pathway to seizures PBD&quot;@en ;
-    osdi:hasDescription &quot;A pathway to seizures in clinically diagnosed profound BD&quot; ;
-    osdi:hasParameter osdi:BD_Proportion_Seizures_PBD ;
-    osdi:requires osdi:BD_ProfoundBD_Development .  # only individuals with the profound development may suffer seizures
+    rdfs:label &quot;Pathway to cognitive deficit&quot;@en ;
+    osdi:hasDescription &quot;Onset of cognitive deficit (developmental delay) in an untreated profound case, in the second year of life, when it becomes apparent&quot;@en ;
+    osdi:hasTransitionRisk osdi:BD_CognitiveDeficit_Risk ;
+    osdi:hasOnsetAge osdi:BD_Age1 ;
+    osdi:hasEndAge osdi:BD_Age2 .
 </code></pre>
 <p>Hence, instead of directly using the parameter, the manifestation would make reference to this pathway:</p>
 <p><strong>TTL Example (Modification of the manifestation to use the pathway):</strong></p>
-<pre><code class="language-turtle">osdi:BD_Seizures
-    a osdi:AcuteManifestation ;
-    rdfs:label &quot;Seizures due to BD&quot;@en ,
-               &quot;Crisis epilépticas debidas a DB&quot;@es ;
-    osdi:hasDescription &quot;Acute seizures occurring in untreated or late-treated profound biotinidase deficiency, usually within the first year of life.&quot;@en ;
-    osdi:hasRiskCharacterization osdi:BD_Pathway_Seizures_PBD .
+<pre><code class="language-turtle">osdi:BD_CognitiveDeficit
+    a osdi:ChronicManifestation ;
+    rdfs:label &quot;Cognitive deficit due to BD&quot;@en ;
+    osdi:hasRiskCharacterization osdi:BD_CognitiveDeficit_Pathway .
 </code></pre>
-<p>Another useful feature to create more complex characterizations of the progression of a disease is the <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#supersedesClinicalProgression"><code>osdi:supersedesClinicalProgression</code></a> property, that can be used from any <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#ClinicalProgressionElement"><code>osdi:ClinicalProgressionElement</code></a> individual to state that it replaces another one (e.g., a severe manifestation that replaces its mild form). In the <a href="../progression/">disease progression section</a>, we presented a structured way of creating mutually exclusive disease progressions (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#AlternativeCombinationRule"><code>osdi:AlternativeCombinationRule</code></a>). The <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#supersedesClinicalProgression"><code>osdi:supersedesClinicalProgression</code></a> property is a more specific tool that allows for the creation of more sophisticated relationships.</p>
+<p>A clinical progression element may have both a risk parameter and one or more pathways: then, the parameter is the risk when none of the pathways applies.</p>
+<h3 id="origin-and-conditions">Origin and conditions</h3>
+<p>A pathway may start from another clinical progression element, its <em>origin</em> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasOrigin"><code>osdi:hasOrigin</code></a>): the pathway only applies while the individual is in its origin, and the origin ends when the transition happens (e.g., from liver fibrosis F2 to F3). A pathway has at most one origin: transitions from several origins are declared as several pathways.</p>
+<p>A pathway may also declare <em>conditions</em> that must hold, all of them at the same time, for the pathway to apply:</p>
+<ul>
+<li><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#requires"><code>osdi:requires</code></a>: the individual presents the clinical progression element (or receives the intervention) at that moment. For an acute manifestation, it means during an episode, so the pathway describes a complication of the episode, with a risk per episode.</li>
+<li><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#requiresHistoryOf"><code>osdi:requiresHistoryOf</code></a>: the individual has had the element at some moment before, whether or not it is still present (e.g., a previous myocardial infarction increases the risk of heart failure years later).</li>
+<li><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#requiresNoHistoryOf"><code>osdi:requiresNoHistoryOf</code></a>: the individual has never had the element (e.g., the first episode of an acute manifestation).</li>
+<li><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#requiresAbsenceOf"><code>osdi:requiresAbsenceOf</code></a>: the individual does not present the element at that moment. Competing events that exclude each other are declared with pathways that require the absence of the others.</li>
+</ul>
+<p>Alternative conditions (one or the other) are declared as several pathways.</p>
+<h3 id="triggering-events">Triggering events</h3>
+<p>A pathway may be evaluated only upon an event (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#isTriggeredBy"><code>osdi:isTriggeredBy</code></a>): the onset of a clinical progression element, each episode of an acute manifestation, or the onset of a disease. Its risk is then a probability per event (e.g., the probability of mastoiditis in each episode of acute otitis media). A triggered pathway without risk always happens upon the event. Requiring an acute manifestation is a short form of being triggered by it.</p>
+<h3 id="ending-elements-and-precedence-between-pathways">Ending elements and precedence between pathways</h3>
+<p>When a pathway happens, it may end other clinical progression elements besides its origin (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#endsClinicalProgression"><code>osdi:endsClinicalProgression</code></a>). The <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#supersedesClinicalProgression"><code>osdi:supersedesClinicalProgression</code></a> property, that can be used from any <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#ClinicalProgressionElement"><code>osdi:ClinicalProgressionElement</code></a> individual, is a short form to state that it replaces another one (e.g., a severe manifestation that replaces its mild form): whenever the first one appears, by any means, the second one ends; and, if the replacement is one-way, the second one cannot appear while the individual has the first one. In the <a href="../progression/">disease progression section</a>, we presented a structured way of creating mutually exclusive disease progressions (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#AlternativeCombinationRule"><code>osdi:AlternativeCombinationRule</code></a>); pathways and <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#supersedesClinicalProgression"><code>osdi:supersedesClinicalProgression</code></a> allow for the creation of more sophisticated relationships.</p>
+<p>Finally, a pathway may take precedence over another one (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#overridesPathway"><code>osdi:overridesPathway</code></a>): while the first one applies, the second one does not (e.g., a specific risk for individuals with a complication that replaces the general risk of the element).</p>
+<h3 id="transitions-to-death-and-exit-transitions">Transitions to death and exit transitions</h3>
+<p>Two kinds of pathways do not lead to a clinical progression element:</p>
+<ul>
+<li>A <strong>DeathTransition</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DeathTransition"><code>osdi:DeathTransition</code></a>) leads to death, and is linked to its disease with <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasDeathTransition"><code>osdi:hasDeathTransition</code></a>. Its risk is an absolute disease-specific mortality, which competes with the background mortality of the population; its origin and conditions are optional, and without them it applies to every individual with the disease.</li>
+<li>An <strong>ExitTransition</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#ExitTransition"><code>osdi:ExitTransition</code></a>) ends its origin (mandatory) without leading to another element, e.g., the end of a condition when its duration (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasDuration"><code>osdi:hasDuration</code></a>) expires.</li>
+</ul>
+<p>For example, in the BD model, untreated profound cases may die during the first year of life, after a hospitalization in a pediatric intensive care unit. The cost of the transition is a one-time cost of the event.</p>
+<p><strong>TTL Example (Death transition):</strong></p>
+<pre><code class="language-turtle">osdi:BD_ProfoundDeath
+    a owl:NamedIndividual , osdi:DeathTransition ;
+    rdfs:label &quot;Infant death of profound BD&quot;@en ;
+    osdi:hasDescription &quot;Infant death of an untreated profound case, during the first year of life, after a hospitalization in a pediatric intensive care unit&quot;@en ;
+    osdi:hasTransitionRisk osdi:BD_DeathRisk ;
+    osdi:requires osdi:BD_ProfoundBD_Development ;
+    osdi:hasOnsetAge osdi:BD_Age0 ;
+    osdi:hasEndAge osdi:BD_Age1 ;
+    osdi:hasCost osdi:BD_IntensiveCareDeathCost .
+
+osdi:BD_Disease
+    osdi:hasDeathTransition osdi:BD_ProfoundDeath .
+</code></pre>
+<p>more sophisticated relationships.</p>
 
 
 
@@ -672,7 +867,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.3"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.4"}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

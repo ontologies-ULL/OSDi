@@ -488,6 +488,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-time-reference-of-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Time reference of risks
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -623,7 +634,7 @@
   <span class="md-ellipsis">
     
   
-    9. Modeling costs in detail
+    9. Strategies and resource usage
   
 
     
@@ -743,6 +754,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#45-time-reference-of-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5. Time reference of risks
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -771,12 +793,12 @@
   <h1>4. Parameters</h1>
 
 <h2 id="4-parameters">4. Parameters</h2>
-<p>Models require several types of parameters: probabilities, costs, utilities... Apart from the numeric value, parameters require the definition of many other properties to be appropriately used or to allow for inference. For example, the risk of suffering some kind of manifestation could be 0.3, but the utilization of this value in a model would be completely different depending on whether it is a probability, a ratio, a proportion, an odd... Besides, parameters have some kind of uncertainty associated to their values. Such uncertainty would represent variability among individuals (first-order uncertainty) or the degree of confidence on your estimates (second-order uncertainty).</p>
-<p>Instead of using data properties to define the quantifiable values required by a model, we have created a more complex set of concepts to wrap them. Individuals representing parameters have to be able to represent, at the same time, specific types (costs, utilities...) and nature of the parameter (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#ParameterNature"><code>osdi:ParameterNature</code></a>), i.e., whether it is deterministic, calculated or involves uncertainty. Hence, multiple inheritance is expected to model some specific individuals. <strong>Parameters</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Parameter"><code>osdi:Parameter</code></a>) also define a <strong>Data Item Type</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#DataItemType"><code>osdi:DataItemType</code></a>) by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasDataItemType"><code>osdi:hasDataItemType</code></a> property.</p>
+<p>Models require several types of parameters: probabilities, costs, utilities... Apart from the numeric value, parameters require the definition of many other properties to be appropriately used or to allow for inference. For example, the risk of suffering some kind of manifestation could be 0.3, but the utilization of this value in a model would be completely different depending on whether it is a probability over one year, a lifetime probability, a rate, an odds ratio... Besides, parameters have some kind of uncertainty associated to their values. Such uncertainty would represent variability among individuals (first-order uncertainty) or the degree of confidence on your estimates (second-order uncertainty).</p>
+<p>Instead of using data properties to define the quantifiable values required by a model, we have created a more complex set of concepts to wrap them. Individuals representing parameters have to be able to represent, at the same time, specific types (costs, utilities...) and nature of the parameter (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#ParameterNature"><code>osdi:ParameterNature</code></a>), i.e., whether it is deterministic, calculated or involves uncertainty. Hence, multiple inheritance is expected to model some specific individuals. <strong>Parameters</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Parameter"><code>osdi:Parameter</code></a>) also define a <strong>Data Item Type</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DataItemType"><code>osdi:DataItemType</code></a>) by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasDataItemType"><code>osdi:hasDataItemType</code></a> property.</p>
 <p><img alt="Parameters" src="../img/osdi_parameter.png" /></p>
 <p>We will use a number of simple examples to illustrate how to properly define parameters.</p>
 <h3 id="41-defining-a-simple-deterministic-value">4.1. Defining a simple deterministic value</h3>
-<p>In the original reference study, sensitivity of the screening test was assumed to be 100%. This is a good example of a deterministic parameter. As seen in the code below, the individual is a <strong>Deterministic Parameter</strong>. There is a specific <strong>Data Item Type</strong> for sensitivity (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#DI_Sensitivity"><code>osdi:DI_Sensitivity</code></a>); otherwise, a more generic type might be used (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#DI_Probability"><code>osdi:DI_Probability</code></a>). This parameter will be used by the screening strategy (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasSensitivity"><code>osdi:hasSensitivity</code></a>, see the <a href="../intervention/">interventions section</a>). It is important always to add the source of the parameter, even when it comes from an assumption. Information on the year the parameter applies to (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasYear"><code>osdi:hasYear</code></a>) or the geographical context (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasGeographicalContext"><code>osdi:hasGeographicalContext</code></a>) may be added.</p>
+<p>In the original reference study, sensitivity of the screening test was assumed to be 100%. This is a good example of a deterministic parameter. As seen in the code below, the individual is a <strong>Deterministic Parameter</strong>. There is a specific <strong>Data Item Type</strong> for sensitivity (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_Sensitivity"><code>osdi:DI_Sensitivity</code></a>); otherwise, a more generic type might be used (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_Probability"><code>osdi:DI_Probability</code></a>). This parameter will be used by the screening strategy (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasSensitivity"><code>osdi:hasSensitivity</code></a>, see the <a href="../intervention/">interventions section</a>). It is important always to add the source of the parameter, even when it comes from an assumption. Information on the year the parameter applies to (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasYear"><code>osdi:hasYear</code></a>) or the geographical context (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasGeographicalContext"><code>osdi:hasGeographicalContext</code></a>) may be added.</p>
 <p><strong>TTL Example (Constant sensitivity):</strong></p>
 <pre><code class="language-turtle">osdi:BD_ScreeningSensitivity
     a owl:NamedIndividual , osdi:DeterministicParameter ;
@@ -787,27 +809,27 @@
     osdi:hasSource &quot;Assumption based on the estimated from Galicia&quot; .
 </code></pre>
 <h3 id="42-adding-uncertainty-to-parameters">4.2. Adding uncertainty to parameters</h3>
-<p>Deterministic parameters are treated as constants but, in general, we can add uncertainty by changing the nature of the parameter to first- or second-order uncertainty, i.e., by inheriting <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#FirstOrderUncertaintyParameter"><code>osdi:FirstOrderUncertaintyParameter</code></a> or <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#SecondOrderUncertaintyParameter"><code>osdi:SecondOrderUncertaintyParameter</code></a>, respectively. Both natures define a <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasUncertaintyCharacterization"><code>osdi:hasUncertaintyCharacterization</code></a> property to describe the uncertainty itself. The most straightforward approach is creating an individual based on the predefined <strong>Probability Distribution Expressions</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#ProbabilityDistributionExpression"><code>osdi:ProbabilityDistributionExpression</code></a>).</p>
-<p>Let's suppose the proportion of individuals with profound BD who present seizures, as described in the reference study. Since its expected value comes from a meta-analysis of several studies, we should include second-order uncertainty when modeling this parameter. We would start by creating the individual for the parameter, that includes the expected value obtained from the meta-analysis (0.564).</p>
-<p><strong>TTL Example (Base proportion of seizures):</strong></p>
-<pre><code class="language-turtle">osdi:BD_Proportion_Seizures_PBD
+<p>Deterministic parameters are treated as constants but, in general, we can add uncertainty by changing the nature of the parameter to first- or second-order uncertainty, i.e., by inheriting <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#FirstOrderUncertaintyParameter"><code>osdi:FirstOrderUncertaintyParameter</code></a> or <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#SecondOrderUncertaintyParameter"><code>osdi:SecondOrderUncertaintyParameter</code></a>, respectively. Both natures define a <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasUncertaintyCharacterization"><code>osdi:hasUncertaintyCharacterization</code></a> property to describe the uncertainty itself. The most straightforward approach is creating an individual based on the predefined <strong>Probability Distribution Expressions</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#ProbabilityDistributionExpression"><code>osdi:ProbabilityDistributionExpression</code></a>).</p>
+<p>Let's suppose the probability that individuals with profound BD present seizures, as described in the reference study. Since its expected value comes from a meta-analysis of several studies, we should include second-order uncertainty when modeling this parameter. We would start by creating the individual for the parameter, that includes the expected value obtained from the meta-analysis (0.564). Since it is the probability of presenting seizures at some moment (within the window in which they may appear), its data item type is a lifetime probability (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_LifetimeProbability"><code>osdi:DI_LifetimeProbability</code></a>; see <a href="#45-time-reference-of-risks">time reference of risks</a>).</p>
+<p><strong>TTL Example (Base risk of seizures):</strong></p>
+<pre><code class="language-turtle">osdi:BD_Seizures_Risk
     a owl:NamedIndividual , osdi:SecondOrderUncertaintyParameter ;
-    rdfs:label &quot;Proportion of seizures PBD&quot;@en ;
-    osdi:hasDescription &quot;Proportion of seizures in clinically diagnosed profound BD&quot; ;
-    osdi:hasDataItemType osdi:DI_Proportion ;
+    rdfs:label &quot;Risk of seizures in profound BD&quot;@en ;
+    osdi:hasDescription &quot;Probability of seizures in clinically diagnosed profound BD&quot; ;
+    osdi:hasDataItemType osdi:DI_LifetimeProbability ;
     osdi:hasExpectedValue &quot;0.564&quot;^^xsd:double ; 
-    osdi:hasUncertaintyCharacterization osdi:BD_Proportion_Seizures_PBD_Uncertainty ;
-    osdi:hasSource &quot;Meta-analysis from several studies as described in DOI:0.1542/peds.2014-3399&quot; .
+    osdi:hasUncertaintyCharacterization osdi:BD_Seizures_Risk_Uncertainty ;
+    osdi:hasSource &quot;Meta-analysis from several studies as described in DOI:10.1542/peds.2014-3399&quot; .
 </code></pre>
-<p>The uncertainty on the expected value of the proportion of seizures can be characterized by means of a beta distribution with parameters alfa = 65 and beta = 50.</p>
-<p><strong>TTL Example (Modeling of uncertainty in the proportion of seizures):</strong></p>
-<pre><code class="language-turtle">osdi:BD_Proportion_Seizures_PBD_Uncertainty
+<p>The uncertainty on the expected value of the risk of seizures can be characterized by means of a beta distribution with parameters alfa = 65 and beta = 50.</p>
+<p><strong>TTL Example (Modeling of uncertainty in the risk of seizures):</strong></p>
+<pre><code class="language-turtle">osdi:BD_Seizures_Risk_Uncertainty
     a owl:NamedIndividual , osdi:BetaDistributionExpression ;
-    rdfs:label &quot;Uncertainty on proportion of seizures PBD&quot;@en ;
-    osdi:hasDescription &quot;Characterization of the uncertainty on the proportion of seizures in clinically diagnosed profound BD&quot; ;
+    rdfs:label &quot;Uncertainty on the risk of seizures in profound BD&quot;@en ;
+    osdi:hasDescription &quot;Characterization of the uncertainty on the probability of seizures in clinically diagnosed profound BD&quot; ;
     osdi:hasAlfaParameter &quot;65.0&quot;^^xsd:double ;
     osdi:hasBetaParameter &quot;50.0&quot;^^xsd:double ;
-    osdi:hasSource &quot;Meta-analysis from several studies as described in DOI:0.1542/peds.2014-3399&quot; .
+    osdi:hasSource &quot;Meta-analysis from several studies as described in DOI:10.1542/peds.2014-3399&quot; .
 </code></pre>
 <p>Each probability distribution expression defines its own parameters:</p>
 <table>
@@ -819,58 +841,58 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.3#BernoulliDistributionExpression"><code>osdi:BernoulliDistributionExpression</code></a></td>
-<td>probability (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasProbabilityParameter"><code>osdi:hasProbabilityParameter</code></a>)</td>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#BernoulliDistributionExpression"><code>osdi:BernoulliDistributionExpression</code></a></td>
+<td>probability (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasProbabilityParameter"><code>osdi:hasProbabilityParameter</code></a>)</td>
 </tr>
 <tr>
-<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.3#BetaDistributionExpression"><code>osdi:BetaDistributionExpression</code></a></td>
-<td>alpha and beta (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasAlfaParameter"><code>osdi:hasAlfaParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasBetaParameter"><code>osdi:hasBetaParameter</code></a>)</td>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#BetaDistributionExpression"><code>osdi:BetaDistributionExpression</code></a></td>
+<td>alpha and beta (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasAlfaParameter"><code>osdi:hasAlfaParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasBetaParameter"><code>osdi:hasBetaParameter</code></a>)</td>
 </tr>
 <tr>
-<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.3#GammaDistributionExpression"><code>osdi:GammaDistributionExpression</code></a></td>
-<td>shape k and scale theta (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasAlfaParameter"><code>osdi:hasAlfaParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasThetaParameter"><code>osdi:hasThetaParameter</code></a>); mean = k * theta. A gamma expressed with a rate lambda has theta = 1 / lambda. Until version 1.2, the scale was called <code>hasLambdaParameter</code></td>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#GammaDistributionExpression"><code>osdi:GammaDistributionExpression</code></a></td>
+<td>shape k and scale theta (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasAlfaParameter"><code>osdi:hasAlfaParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasThetaParameter"><code>osdi:hasThetaParameter</code></a>); mean = k * theta. A gamma expressed with a rate lambda has theta = 1 / lambda. Until version 1.2, the scale was called <code>hasLambdaParameter</code></td>
 </tr>
 <tr>
-<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.3#ExponentialDistributionExpression"><code>osdi:ExponentialDistributionExpression</code></a></td>
-<td>rate lambda (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasLambdaParameter"><code>osdi:hasLambdaParameter</code></a>); mean = 1 / lambda</td>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#ExponentialDistributionExpression"><code>osdi:ExponentialDistributionExpression</code></a></td>
+<td>rate lambda (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasLambdaParameter"><code>osdi:hasLambdaParameter</code></a>); mean = 1 / lambda</td>
 </tr>
 <tr>
-<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.3#PoissonDistributionExpression"><code>osdi:PoissonDistributionExpression</code></a></td>
-<td>mean number of events lambda (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasLambdaParameter"><code>osdi:hasLambdaParameter</code></a>)</td>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#PoissonDistributionExpression"><code>osdi:PoissonDistributionExpression</code></a></td>
+<td>mean number of events lambda (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasLambdaParameter"><code>osdi:hasLambdaParameter</code></a>)</td>
 </tr>
 <tr>
-<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.3#NormalDistributionExpression"><code>osdi:NormalDistributionExpression</code></a></td>
-<td>mean and standard deviation (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasAverageParameter"><code>osdi:hasAverageParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasStandardDeviationParameter"><code>osdi:hasStandardDeviationParameter</code></a>)</td>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#NormalDistributionExpression"><code>osdi:NormalDistributionExpression</code></a></td>
+<td>mean and standard deviation (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasAverageParameter"><code>osdi:hasAverageParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasStandardDeviationParameter"><code>osdi:hasStandardDeviationParameter</code></a>)</td>
 </tr>
 <tr>
-<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.3#UniformDistributionExpression"><code>osdi:UniformDistributionExpression</code></a></td>
-<td>lower and upper limits (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasLowerLimitParameter"><code>osdi:hasLowerLimitParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasUpperLimitParameter"><code>osdi:hasUpperLimitParameter</code></a>)</td>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#UniformDistributionExpression"><code>osdi:UniformDistributionExpression</code></a></td>
+<td>lower and upper limits (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasLowerLimitParameter"><code>osdi:hasLowerLimitParameter</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasUpperLimitParameter"><code>osdi:hasUpperLimitParameter</code></a>)</td>
 </tr>
 </tbody>
 </table>
-<p>Any distribution may also define a factor that multiplies the value (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasScaleParameter"><code>osdi:hasScaleParameter</code></a>) and an offset that is added afterwards (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasOffsetParameter"><code>osdi:hasOffsetParameter</code></a>).</p>
-<p>Once defined, you can link the parameter with the manifestation already defined by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasRiskCharacterization"><code>osdi:hasRiskCharacterization</code></a> property, to numerically characterize the progression.</p>
+<p>Any distribution may also define a factor that multiplies the value (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasScaleParameter"><code>osdi:hasScaleParameter</code></a>) and an offset that is added afterwards (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasOffsetParameter"><code>osdi:hasOffsetParameter</code></a>).</p>
+<p>Once defined, you can link the parameter with the manifestation already defined by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasRiskCharacterization"><code>osdi:hasRiskCharacterization</code></a> property, to numerically characterize the progression. When the risk needs extra restrictions (e.g., the ages in which seizures may appear), the manifestation would use a pathway instead (see the <a href="../pathway/">pathways section</a>).</p>
 <p><strong>TTL Example (Including the parameter in the manifestation):</strong></p>
 <pre><code class="language-turtle">osdi:BD_Seizures
     a osdi:AcuteManifestation ;
     rdfs:label &quot;Seizures due to BD&quot;@en ,
                &quot;Crisis epilépticas debidas a DB&quot;@es ;
     osdi:hasDescription &quot;Acute seizures occurring in untreated or late-treated profound biotinidase deficiency, usually within the first year of life.&quot;@en ;
-    osdi:hasRiskCharacterization osdi:BD_Proportion_Seizures_PBD .
+    osdi:hasRiskCharacterization osdi:BD_Seizures_Risk .
 </code></pre>
 <p>Uncertainty can also be expressed as a combination of parameters. For example, you could express the lower and upper values of a confidence interval or add a standard deviation. </p>
 <h3 id="43-costs-and-utilities">4.3. Costs and utilities</h3>
-<p><strong>Cost</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Cost"><code>osdi:Cost</code></a>) parameters require a year and can only use data item types that are subclass of <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Currency"><code>osdi:Currency</code></a>. With this information, the applications that use the knowledge stored in an ontological repository may automatically update and/or convert costs. </p>
-<p><strong>Utility</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Utility"><code>osdi:Utility</code></a>) models health-related quality of life (QoL) measures (QALYs). If it represents a decrement in QoL, the <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#isDisutility"><code>osdi:isDisutility</code></a> property is set to <code>true</code>; <code>false</code> otherwise. A utility u (<code>false</code>) is equivalent to a disutility of (base utility of the population - u).</p>
-<p>Both costs and utilities can be defined to be used just once (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#appliesOneTime"><code>osdi:appliesOneTime</code></a> is set to <code>true</code>), or annually (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#appliesOneTime"><code>osdi:appliesOneTime</code></a> is set to <code>false</code>). A one-time utility is a loss of QALYs (a negative loss is a gain), added when a manifestation appears or when a strategy or one of its outcomes is applied. The costs and utilities of an acute manifestation apply per episode, so they must be one-time.</p>
-<p>For example, the unit cost for the screening test is $0.13 (expressed in 2013 US dollars). </p>
+<p><strong>Cost</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Cost"><code>osdi:Cost</code></a>) parameters require a year and can only use data item types that are subclass of <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Currency"><code>osdi:Currency</code></a>. With this information, the applications that use the knowledge stored in an ontological repository may automatically update and/or convert costs. </p>
+<p><strong>Utility</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Utility"><code>osdi:Utility</code></a>) models health-related quality of life (QoL) measures (QALYs). If it represents a decrement in QoL, the <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#isDisutility"><code>osdi:isDisutility</code></a> property is set to <code>true</code>; <code>false</code> otherwise. A utility u (<code>false</code>) is equivalent to a disutility of (base utility of the population - u).</p>
+<p>Both costs and utilities can be defined to be used just once (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#appliesOneTime"><code>osdi:appliesOneTime</code></a> is set to <code>true</code>), or annually (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#appliesOneTime"><code>osdi:appliesOneTime</code></a> is set to <code>false</code>). A one-time utility is a loss of QALYs (a negative loss is a gain), added when a manifestation appears or when a strategy or one of its outcomes is applied. The costs and utilities of an acute manifestation apply per episode, so they must be one-time.</p>
+<p>For example, the unit cost for the screening test is 0.89 euros of 2013 (1.23 US dollars in table 2 of the reference study).</p>
 <p><strong>TTL Example (Unit Cost):</strong></p>
 <pre><code class="language-turtle">osdi:BD_Cost_ScreeningTest
     a owl:NamedIndividual , osdi:DeterministicParameter , osdi:Cost ;
     rdfs:label &quot;Unit cost per BD screening test&quot;@en ;
-    osdi:hasDescription &quot;Unit cost per BD screening test expressed in 2013 US dollars&quot; ;
-    osdi:hasDataItemType osdi:Currency_Dollar ;
-    osdi:hasExpectedValue &quot;0.13&quot;^^xsd:double ; 
+    osdi:hasDescription &quot;Unit cost per BD screening test: reagent, equipment and staff time, expressed in 2013 euros&quot; ;
+    osdi:hasDataItemType osdi:Currency_Euro ;
+    osdi:hasExpectedValue &quot;0.8928&quot;^^xsd:double ; 
     osdi:hasYear &quot;2013&quot;^^xsd:short ;
     osdi:appliesOneTime &quot;true&quot;^^xsd:boolean .
 </code></pre>
@@ -886,18 +908,56 @@
     osdi:appliesOneTime &quot;false&quot;^^xsd:boolean .
 </code></pre>
 <h3 id="44-calculated-parameters">4.4. Calculated Parameters</h3>
-<p>Correctly modeling the correlation among parameters is a key aspect to consider, especially when dealing with sensitivity analyses. Hence, you should explicitly state such correlations instead of using the final values of the parameters as much as you can. <strong>Calculated Parameters</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#CalculatedParameter"><code>osdi:CalculatedParameter</code></a>) model values derived from an explicit formula involving other parameters. The formula can be expressed in different languages (currently, Excel <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Exp_Excel"><code>osdi:Exp_Excel</code></a>, Java <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Exp_Java"><code>osdi:Exp_Java</code></a>, Javaluator <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Exp_Javaluator"><code>osdi:Exp_Javaluator</code></a> and Java Expression Language <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#Exp_JEXL"><code>osdi:Exp_JEXL</code></a> are supported by the applications using <strong>OSDi</strong>). The string representing the formula literal (<a href="https://w3id.org/ontologies-ULL/OSDi/1.3#hasExpressionValue"><code>osdi:hasExpressionValue</code></a>) should use the names of the individuals defined in OSDi, which at the same time, should be linked to the formula by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.3#dependsOn"><code>osdi:dependsOn</code></a> property.</p>
-<p>The example illustrates an annual cost calculation for follow-up. </p>
+<p>Correctly modeling the correlation among parameters is a key aspect to consider, especially when dealing with sensitivity analyses. Hence, you should explicitly state such correlations instead of using the final values of the parameters as much as you can. <strong>Calculated Parameters</strong> (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#CalculatedParameter"><code>osdi:CalculatedParameter</code></a>) model values derived from an explicit formula involving other parameters. The formula can be expressed in different languages (currently, Excel <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Exp_Excel"><code>osdi:Exp_Excel</code></a>, Java <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Exp_Java"><code>osdi:Exp_Java</code></a>, Javaluator <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Exp_Javaluator"><code>osdi:Exp_Javaluator</code></a> and Java Expression Language <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#Exp_JEXL"><code>osdi:Exp_JEXL</code></a> are supported by the applications using <strong>OSDi</strong>). The string representing the formula literal (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasExpressionValue"><code>osdi:hasExpressionValue</code></a>) should use the names of the individuals defined in OSDi, which at the same time, should be linked to the formula by means of the <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#dependsOn"><code>osdi:dependsOn</code></a> property.</p>
+<p>The example illustrates an annual cost calculation for the treatment and follow-up of a profound case: 10 mg of biotin per day (two 5-mg tablets, i.e., 730 tablets per year) and an annual evaluation (a specialist visit, an audiometry and a visual acuity test). The <a href="../resource_usage/">strategies and resource usage section</a> shows how to derive such costs from the use of resources instead.</p>
 <p><strong>TTL Example (Annual Cost Calculation):</strong></p>
 <pre><code class="language-turtle">osdi:BD_Cost_TreatedBD_NoComplications
     a owl:NamedIndividual , osdi:CalculatedParameter , osdi:Cost ;
     rdfs:label &quot;Annual cost of treated BD patient without complications&quot;@en ;
-    osdi:hasDataItemType osdi:Currency_Dollar ;
+    osdi:hasDataItemType osdi:Currency_Euro ;
     osdi:hasYear &quot;2013&quot;^^xsd:short ;
-    osdi:hasExpressionValue &quot;BD_Cost_Biotin_Pack_5mg40Tablets*(365/30) + BD_Cost_SpecialistVisit*4 + BD_Cost_Audiometry + BD_Cost_VisualAcuityTest&quot;^^xsd:string ;
-    osdi:dependsOn osdi:BD_Cost_Biotin_Pack_5mg40Tablets , osdi:BD_Cost_SpecialistVisit , osdi:BD_Cost_Audiometry , osdi:BD_Cost_VisualAcuityTest ;
+    osdi:appliesOneTime &quot;false&quot;^^xsd:boolean ;
+    osdi:hasExpressionValue &quot;BD_BiotinTabletCost*2*365 + BD_SpecialistVisitCost + BD_AudiometryCost + BD_VisualAcuityTestCost&quot;^^xsd:string ;
+    osdi:dependsOn osdi:BD_BiotinTabletCost , osdi:BD_SpecialistVisitCost , osdi:BD_AudiometryCost , osdi:BD_VisualAcuityTestCost ;
     osdi:hasExpressionLanguage osdi:Exp_Excel .
 </code></pre>
+<h3 id="45-time-reference-of-risks">4.5. Time reference of risks</h3>
+<p>The same number may mean very different risks: 0.1 may be a probability over one year, over ten years, or over the whole life of the individual. Hence, the data item type of a risk parameter must declare what it measures:</p>
+<table>
+<thead>
+<tr>
+<th>Data item type</th>
+<th>Meaning as a risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_Probability"><code>osdi:DI_Probability</code></a> with <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasReferencePeriod"><code>osdi:hasReferencePeriod</code></a></td>
+<td>Probability over the period, in years (e.g., 10 for a 10-year risk of myocardial infarction). The period is a parameter, so it may have its own uncertainty</td>
+</tr>
+<tr>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_LifetimeProbability"><code>osdi:DI_LifetimeProbability</code></a></td>
+<td>Probability that the event happens at some moment, within its context and its age window (<a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasOnsetAge"><code>osdi:hasOnsetAge</code></a>, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasEndAge"><code>osdi:hasEndAge</code></a>), e.g., the penetrance of a genetic variant. As a risk, <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_Proportion"><code>osdi:DI_Proportion</code></a> is equivalent</td>
+</tr>
+<tr>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_Rate"><code>osdi:DI_Rate</code></a></td>
+<td>Number of events per person and year (e.g., 12 cases per 1000 person-years is 0.012). An incidence rate is declared with this type</td>
+</tr>
+<tr>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_Incidence"><code>osdi:DI_Incidence</code></a> with <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasReferencePeriod"><code>osdi:hasReferencePeriod</code></a></td>
+<td>Cumulative incidence: the probability over that period</td>
+</tr>
+<tr>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_TimeToEvent"><code>osdi:DI_TimeToEvent</code></a></td>
+<td>Time until the event happens</td>
+</tr>
+<tr>
+<td><a href="https://w3id.org/ontologies-ULL/OSDi/1.4#DI_Probability"><code>osdi:DI_Probability</code></a> without a period</td>
+<td>Probability per triggering event, when the context of the risk is an event (a pathway triggered by an event, see <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#isTriggeredBy"><code>osdi:isTriggeredBy</code></a>; an adverse event; or a strategy outcome). Otherwise, its time reference is not declared</td>
+</tr>
+</tbody>
+</table>
+<p>Relative parameters (relative risks, hazard ratios, odds ratios or factors) that modify a base risk are declared with <a href="https://w3id.org/ontologies-ULL/OSDi/1.4#hasRiskModifier"><code>osdi:hasRiskModifier</code></a> (see the <a href="../pathway/">pathways section</a>).</p>
 
 
 
@@ -947,7 +1007,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.3"}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": "1.4"}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
