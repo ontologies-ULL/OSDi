@@ -22,7 +22,7 @@ After giving some details on the reference case, we will walk through:
 6. [Population affected](population.md)
 7. [Interventions, strategies and effects](intervention.md)
 8. [Decision model](model_structure.md)
-9. [Modeling costs in detail](resource_usage.md)
+9. [Strategies and resource usage](resource_usage.md)
 
 The [changes between versions](https://github.com/ontologies-ULL/OSDi/blob/main/CHANGELOG.md) summarize what is new in each version. The [validation examples](https://github.com/ontologies-ULL/OSDi/tree/main/examples) represent complete published studies in OSDi and complement this tutorial.
 

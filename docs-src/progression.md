@@ -13,10 +13,12 @@ We will continue this section by explaining the main classes available to repres
 
 All of these subclasses can be combined to create a detail view of the disease. Hence, you may define **Stages** or **Manifestations** specific to certain **Development**, and also **Manifestations** specific to certain **Stage** by using **hasSubProgression** ([`osdi:hasSubProgression`]({{ config.extra.osdi }}#hasSubProgression)). 
 
-For more complex structures, **OSDi** defines **Progression Combination Rules** ([`osdi:ProgressionCombinationRule`]({{ config.extra.osdi }}#ProgressionCombinationRule)). Each rule may affect several **Clinical Progression Elements** by means of **affectsProgressionElement** ([`osdi:affectsProgressionElement`]({{ config.extra.osdi }}#affectsProgressionElement)). These rules include: 
-  * **CoexistentCombinationRule** ([`osdi:CoexistentCombinationRule`]({{ config.extra.osdi }}#CoexistentCombinationRule)) describes a set of progressions (manifestations, stages...) that may occur simultaneously (e.g. retinopathy and nephropathy in diabetes).
-  * **AlternativeCombinationRule** ([`osdi:AlternativeCombinationRule`]({{ config.extra.osdi }}#AlternativeCombinationRule)) describes a set of progressions (manifestations, stages...) that are mutually exclusive, i.e., they can not occur simultaneously (e.g. mild and severe development of a disease). This set of progressions may also include a default (i.e., "none of the above") branch by setting the **hasNullProgression** ([`osdi:hasNullProgression`]({{ config.extra.osdi }}#hasNullProgression)) property to true.
-  * **SequentialCombinationRule** ([`osdi:SequentialCombinationRule`]({{ config.extra.osdi }}#SequentialCombinationRule)) describes a set of progressions (manifestations, stages...) that appear sequentially. Unlike **AlternativeCombinationRule**, where progressions may appear in any order, in this case each new progressions replaces the former. The clinical progressions affected by this rule must be **Ordered Model Items** ([`osdi:OrderedModelItem`]({{ config.extra.osdi }}#OrderedModelItem)), which allows for the creation of a linked list of model items. The **SequentialCombinationRule** points to the first item by means of the **hasFirst** ([`osdi:hasFirst`]({{ config.extra.osdi }}#hasFirst)) property.
+For more complex structures, **OSDi** defines **Combination Rules** ([`osdi:CombinationRule`]({{ config.extra.osdi }}#CombinationRule)), which combine a set of items of the same kind, its members ([`osdi:hasCombinedItem`]({{ config.extra.osdi }}#hasCombinedItem)): clinical progression elements, strategies (see the [interventions section](intervention.md)) or guidelines. A rule whose members are clinical progression elements is a **Progression Combination Rule** ([`osdi:ProgressionCombinationRule`]({{ config.extra.osdi }}#ProgressionCombinationRule)), which is inferred from its members and is itself an element of the progression. Its members are declared with **affectsProgressionElement** ([`osdi:affectsProgressionElement`]({{ config.extra.osdi }}#affectsProgressionElement)), the subproperty of [`osdi:hasCombinedItem`]({{ config.extra.osdi }}#hasCombinedItem) for clinical progression elements. The context of the rule is the common parent of its members ([`osdi:hasSubProgression`]({{ config.extra.osdi }}#hasSubProgression)) or, if they have none, the disease. A rule must be asserted as one of these classes:
+  * **CoexistentCombinationRule** ([`osdi:CoexistentCombinationRule`]({{ config.extra.osdi }}#CoexistentCombinationRule)) describes a set of progressions (manifestations, stages...) that may occur simultaneously (e.g. retinopathy and nephropathy in diabetes). It states explicitly the default behaviour: clinical progression elements that no rule combines are independent processes.
+  * **AlternativeCombinationRule** ([`osdi:AlternativeCombinationRule`]({{ config.extra.osdi }}#AlternativeCombinationRule)) describes a set of progressions (manifestations, stages...) that are mutually exclusive, i.e., they can not occur simultaneously (e.g. mild and severe forms of a disease). It describes heterogeneity, not a change over time: each individual gets one of the members when entering the context of the rule, and keeps it. The member is chosen by its proportion ([`osdi:hasProportionWithinGroup`]({{ config.extra.osdi }}#hasProportionWithinGroup)) or by its applicability conditions. With proportions, at most one member may lack it and takes the rest. The rule may also include a "none of the above" option by setting the **hasNullOption** ([`osdi:hasNullOption`]({{ config.extra.osdi }}#hasNullOption)) property to true (`hasNullProgression` in version 1.3). If some individuals start in one member and later progress to another, use an alternative rule plus a pathway with an origin (see the [pathways section](pathway.md)).
+  * **SequentialCombinationRule** ([`osdi:SequentialCombinationRule`]({{ config.extra.osdi }}#SequentialCombinationRule)) describes a set of progressions (stages, phases...) that happen one after another: each new step replaces the former. The risk of each step after the first one is the risk of moving to it from the previous step, while the individual is in the previous step; the duration of a step ([`osdi:hasDuration`]({{ config.extra.osdi }}#hasDuration)) is its maximum time in it. The members of this rule must be **Ordered Model Items** ([`osdi:OrderedModelItem`]({{ config.extra.osdi }}#OrderedModelItem)), linked with [`osdi:hasNext`]({{ config.extra.osdi }}#hasNext) and [`osdi:hasPrevious`]({{ config.extra.osdi }}#hasPrevious). The **SequentialCombinationRule** points to the first item by means of the **hasFirst** ([`osdi:hasFirst`]({{ config.extra.osdi }}#hasFirst)) property.
+
+A **Group** ([`osdi:Group`]({{ config.extra.osdi }}#Group)) only classifies items (e.g., all the eye-related manifestations of diabetes): it does not combine them.
 
 Let's start by representing the specific manifestations: seizures or skin problems are acute problems, and they are therefore, modeled as **AcuteManifestations**. Conversely, hearing loss or cognitive deficit should be treated as **ChronicManifestations**.
 
@@ -48,7 +50,7 @@ osdi:BD_CognitiveDeficit
     osdi:hasDescription "Long-term cognitive impairment attributed to untreated profound biotinidase deficiency."@en .
 ```
 
-Since all the manifestations can occur simultaneously, they can be grouped together by using a **ProgressionCombinationRule**.
+Since all the manifestations can occur simultaneously, they could be combined with a **CoexistentCombinationRule**. This is optional, since it is the default behaviour, but it makes the intention explicit.
 
 **TTL Example (rule for coexistent disease progressions):**
 
@@ -65,7 +67,7 @@ osdi:BD_ManifestationRule
 ```
 
 
-The two forms for BD (profound and partial) can be treated in many different ways in a model: we could define two different populations for each of the forms, and we could even consider them as different diseases. However, in this tutorial, we will consider them as **Developments**.
+The two forms for BD (profound and partial) can be treated in many different ways in a model: we could define two different populations for each of the forms, and we could even consider them as different diseases. However, in this tutorial, we will consider them as **Developments** of an **AlternativeCombinationRule**: each newborn with BD has either the profound form, with its proportion ([`osdi:hasProportionWithinGroup`]({{ config.extra.osdi }}#hasProportionWithinGroup)), or the partial form, which takes the rest.
 
 The manifestations that only appear in the profound form are linked to its development by means of [`osdi:hasSubProgression`]({{ config.extra.osdi }}#hasSubProgression): they can only appear while the development is active.
 
@@ -75,14 +77,27 @@ The manifestations that only appear in the profound form are linked to its devel
 osdi:BD_ProfoundBD_Development
     a osdi:Development ;
     rdfs:label "Reference development of profound BD without screening"@en ;
+    # One third of the cases of BD are profound
+    osdi:hasProportionWithinGroup osdi:BD_ProfoundProportion ;
     # The manifestations of the profound form
     osdi:hasSubProgression osdi:BD_Seizures ,
                            osdi:BD_SkinProblems ,
                            osdi:BD_HearingLoss ,
                            osdi:BD_CognitiveDeficit .
+
+osdi:BD_PartialBD_Development
+    a osdi:Development ;
+    rdfs:label "Reference development of partial BD without screening"@en .
+
+osdi:BD_Forms
+    a osdi:AlternativeCombinationRule ;
+    rdfs:label "Forms of BD"@en ;
+    osdi:hasDescription "A newborn with BD has either the profound or the partial form (the partial one takes the rest)"@en ;
+    osdi:affectsProgressionElement osdi:BD_ProfoundBD_Development ,
+                                   osdi:BD_PartialBD_Development .
 ```
 
-A development or a chronic manifestation without a risk characterization ([`osdi:hasRiskCharacterization`]({{ config.extra.osdi }}#hasRiskCharacterization)) that does not belong to a group of alternatives is always active in its context. Within a group of alternative progressions (an **AlternativeCombinationRule** with two or more members), the progression without risk (at most one) takes the remaining probability.
+A clinical progression element without a risk characterization ([`osdi:hasRiskCharacterization`]({{ config.extra.osdi }}#hasRiskCharacterization)) that is not a member of an **AlternativeCombinationRule** is always present in its context: it appears as soon as its context holds (within its ages, if any; see [`osdi:hasOnsetAge`]({{ config.extra.osdi }}#hasOnsetAge) and [`osdi:hasEndAge`]({{ config.extra.osdi }}#hasEndAge)). In an **AlternativeCombinationRule** with proportions, the member without proportion (at most one) takes the remaining probability, unless the rule has a null option.
 
 In general, it is also recommended to link the disease with all the progression elements.
 
@@ -96,6 +111,8 @@ osdi:BD_Disease
                "Deficiencia de biotinidasa"@es ;
     osdi:hasDescription "Inherited metabolic disorder caused by deficiency of the biotinidase enzyme. The decision model distinguishes profound and partial biotinidase deficiency, each with its own untreated reference development."@en ;
     osdi:hasProgressionElement osdi:BD_ProfoundBD_Development ,
+                               osdi:BD_PartialBD_Development ,
+                               osdi:BD_Forms ,
                                osdi:BD_ManifestationRule ,
                                osdi:BD_Seizures ,
                                osdi:BD_SkinProblems ,

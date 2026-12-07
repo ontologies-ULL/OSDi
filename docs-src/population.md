@@ -34,6 +34,8 @@ osdi:BD_BasePopulation
     osdi:hasSize 540963 .
 ```
 
+Some individuals may already present a progression element at the start of the simulation (time 0). The initial proportion of an element ([`osdi:hasInitialProportion`]({{ config.extra.osdi }}#hasInitialProportion)) is a point prevalence at the start ([`osdi:DI_Prevalence`]({{ config.extra.osdi }}#DI_Prevalence)) among the individuals that are in the context of the element (the disease or, for a sub-progression, its parent). Since it relates the population and the element, the same parameter is declared with [`osdi:hasInitialProportion`]({{ config.extra.osdi }}#hasInitialProportion) from both of them. In the BD example all the newborns start without manifestations, so no initial proportion is needed.
+
 If required, we can define subgroups of population (e.g., cases with profound BD) using the [`osdi:isSubPopulationOf`]({{ config.extra.osdi }}#isSubPopulationOf) (or its inverse, [`osdi:hasSubpopulation`]({{ config.extra.osdi }}#hasSubpopulation)) property.
 
 Having different **Populations** allows for testing the same interventions on multiple cohorts. You may characterize different populations in terms of **Attributes** or **EpidemiologicalParameters** ([`osdi:EpidemiologicalParameter`]({{ config.extra.osdi }}#EpidemiologicalParameter)), which capture population-level statistics like incidence or birth-prevalence. For example, you may define a population using the birth prevalence from Galicia, but also a different population with the birth prevalence from a worldwide survey ([Wolf, 1991](https://doi.org/10.1007/BF01800475)).

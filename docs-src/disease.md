@@ -18,3 +18,5 @@ osdi:BD_Disease
                "Deficiencia de biotinidasa"@es ;
     osdi:hasDescription "Inherited metabolic disorder caused by deficiency of the biotinidase enzyme. The decision model distinguishes profound and partial biotinidase deficiency, each with its own untreated reference development."@en .
 ```
+
+A disease may also declare its own transitions to death ([`osdi:hasDeathTransition`]({{ config.extra.osdi }}#hasDeathTransition)), i.e., a disease-specific mortality that competes with the background mortality of the population (see the [pathways section](pathway.md#transitions-to-death-and-exit-transitions)).
